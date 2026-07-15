@@ -47,7 +47,8 @@ pnpm dev ./examples/gtun.config.yaml
 ```sh
 gtun [config]            # positional path
 gtun --config <path>     # or explicit flag
-gtun                     # auto-detect gtun.config.yaml / gtun.yaml in CWD
+gtun                     # auto-detect gtun.config.yaml / gtun.yaml in CWD,
+                         # then in ~/.config/gtun/ (or $XDG_CONFIG_HOME/gtun/)
 ```
 
 ## Keys
