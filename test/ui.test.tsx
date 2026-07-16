@@ -18,8 +18,12 @@ const cfgs: TunnelConfig[] = [
 
 const tick = () => new Promise((r) => setTimeout(r, 60));
 
+// Ink colors rows with ANSI escapes; strip them so we measure display width,
+// not raw code points (escape sequences differ per row and would skew the count).
+const strip = (s: string) => s.replace(/\x1b\[[0-9;]*m/g, '');
+
 const widths = (frame: string) =>
-  frame
+  strip(frame)
     .split('\n')
     .filter((l) => l.includes('│'))
     .map((l) => [...l].length);

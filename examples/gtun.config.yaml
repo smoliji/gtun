@@ -5,8 +5,16 @@
 # `up` once it has stayed alive briefly; set `readyPattern` to instead wait for
 # a specific log line (matched case-insensitively).
 tunnels:
-  # cloud-sql-proxy (v2): <connection-name> --port <port>
+  # Typed tunnel: the built-in `cloud-sql-proxy` plugin builds the command from
+  # `instance`, defaults the port to 5432, and adds ready detection, log coloring
+  # and `y`/`o` action keys. See the "Writing a plugin" section in the README.
   - name: userapi-sql
+    plugin: cloud-sql-proxy
+    instance: box-now-production:europe-west1:userapi-db
+    port: 5432
+
+  # The same tunnel written by hand — a raw `command` with no `type` still works.
+  - name: userapi-sql-raw
     command: cloud-sql-proxy box-now-production:europe-west1:userapi-db --port ${port}
     port: 5432
     readyPattern: "Listening on|ready for new connections"

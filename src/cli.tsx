@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { render } from 'ink';
 import { ConfigError, DEFAULT_CONFIG_NAMES, loadConfig, resolveConfigPath } from './config.js';
+import { loadPlugins } from './plugins/index.js';
 import { TunnelManager } from './tunnel.js';
 import { App } from './ui/App.js';
 
@@ -46,7 +47,7 @@ function leaveAltScreen(): void {
   if (process.stdout.isTTY) process.stdout.write('\x1b[?1049l');
 }
 
-function main() {
+async function main() {
   const argv = process.argv.slice(2);
   if (argv.includes('--help') || argv.includes('-h')) {
     process.stdout.write(HELP);
@@ -69,10 +70,11 @@ function main() {
     throw err;
   }
 
+  const registry = await loadPlugins();
   let manager: TunnelManager;
   try {
-    const config = loadConfig(path);
-    manager = new TunnelManager(config.tunnels);
+    const config = loadConfig(path, registry);
+    manager = new TunnelManager(config.tunnels, registry);
   } catch (err) {
     if (err instanceof ConfigError) fail(err.message);
     fail(`failed to load ${path}: ${(err as Error).message}`);
@@ -97,4 +99,4 @@ function main() {
   });
 }
 
-main();
+main().catch((err) => fail((err as Error).message));

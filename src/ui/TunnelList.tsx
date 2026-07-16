@@ -27,9 +27,18 @@ interface Props {
   width: number;
   /** Max tunnel rows to show; the list scrolls to keep the selection visible. */
   maxRows: number;
+  focused: boolean;
 }
 
-export function TunnelList({ tunnels, selected, editing, editBuffer, width, maxRows }: Props) {
+export function TunnelList({
+  tunnels,
+  selected,
+  editing,
+  editBuffer,
+  width,
+  maxRows,
+  focused,
+}: Props) {
   // Window the list so it never outgrows the terminal (which would re-introduce
   // the redraw cascade). Anchor the window to keep the selected row in view.
   const start = Math.min(
@@ -39,7 +48,14 @@ export function TunnelList({ tunnels, selected, editing, editBuffer, width, maxR
   const window = tunnels.slice(start, start + maxRows);
 
   return (
-    <Box flexDirection="column" width={width} borderStyle="round" paddingX={1} flexShrink={0}>
+    <Box
+      flexDirection="column"
+      width={width}
+      borderStyle="round"
+      borderColor={focused ? 'cyan' : 'gray'}
+      paddingX={1}
+      flexShrink={0}
+    >
       <Text bold>Tunnels</Text>
       <Box flexDirection="column" marginTop={1}>
         {window.map((t, w) => {

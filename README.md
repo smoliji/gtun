@@ -61,7 +61,33 @@ gtun                     # auto-detect gtun.config.yaml / gtun.yaml in CWD,
 | `e`            | edit local port (restarts if running; Enter confirm, Esc cancel) |
 | `a`            | start all tunnels                   |
 | `x`            | stop all tunnels                    |
+| `Tab` / `l`    | focus the log panel (see below)     |
 | `q` / `Ctrl-C` | quit (stops every tunnel first)     |
+
+A typed tunnel may add its own action keys while it is selected (e.g. the
+built-in `cloud-sql-proxy` adds `y` copy psql and `o` open client). They show up
+in the status bar and never override the keys above.
+
+### Log workspace
+
+The log panel has its own focus. `Tab` (or `l`) moves focus into it, `Tab`
+again (or `Esc` / `h`) returns to the list. These keys apply only while the log
+is focused, so list navigation is unchanged otherwise.
+
+| Key                        | Action                              |
+| -------------------------- | ----------------------------------- |
+| `j`/`k` `↑`/`↓`            | scroll a line                       |
+| `PgUp`/`PgDn` `Ctrl-U`/`Ctrl-D` | scroll a page                  |
+| `g` / `G`                  | jump to top / bottom                |
+| `f`                        | toggle follow (auto-scroll to newest) |
+| `/`                        | search (regex, case-insensitive)    |
+| `n` / `N`                  | next / previous match               |
+| `Esc`                      | clear search, or return to the list |
+
+Follow is on by default and while the view is at the bottom; scrolling up
+suspends it, `G` or `f` resumes it. The header shows `▶ follow` / `⏸ follow`.
+In search, type to filter live, `Enter` locks the query, then `n`/`N` jump
+between highlighted matches; hidden lines (see plugins) stay hidden.
 
 ## Config
 
@@ -84,3 +110,63 @@ tunnels:
 
 Tunnels spawn in their own process group, so child processes (e.g. gcloud's
 helpers) are killed cleanly on stop/quit.
+
+### Typed tunnels
+
+A `plugin:` field pulls the command, ready detection, log coloring and action
+keys from a plugin, so you configure the tunnel by its fields instead of writing
+the command by hand:
+
+```yaml
+tunnels:
+  - name: userapi-sql
+    plugin: cloud-sql-proxy
+    instance: box-now-production:europe-west1:userapi-db
+    port: 5432   # optional — cloud-sql-proxy defaults to 5432
+```
+
+The built-in `cloud-sql-proxy` plugin builds
+`cloud-sql-proxy <instance> --port <port>`, flips the tunnel to `up` on the
+listening line, records the listen address into the log header, colors errors,
+hides blank lines, and adds `y` (copy a psql invocation) and `o` (open a client)
+actions.
+
+`plugin:` is optional and additive — a tunnel with a raw `command:` and no `plugin:`
+runs exactly as before. When both are present the explicit `command:` wins;
+likewise an explicit `readyPattern:` overrides the plugin's ready check, and
+`port:` overrides the plugin's default. Extra keys like `instance:` are passed
+through to the plugin.
+
+## Writing a plugin
+
+A plugin is an ES module (`.mjs`) in `~/.config/gtun/plugins/` (respecting
+`$XDG_CONFIG_HOME`) that default-exports a `Plugin` object, or an array of them.
+gtun scans that directory on startup and registers each by `name`; a user plugin
+may override a built-in of the same name. A plugin that throws on import is
+disabled with a visible message and the rest of the app keeps running.
+
+The `Plugin` type is published with the package, so authors get autocomplete:
+
+```ts
+import type { Plugin } from '@smoliji/gtun';
+
+export interface Plugin {
+  name: string;                         // referenced by `plugin:` in the config
+  command(ctx: TunnelContext): string;  // the command you'd otherwise hand-write
+  defaultPort?: number;                 // used when the config omits `port`
+  ready?: RegExp | ((line: string, ctx: TunnelContext) => boolean);
+  onLine?(line: LogLine, ctx: TunnelContext): LineAnnotation | void;
+  actions?: Action[];                   // key -> action while the tunnel is selected
+}
+```
+
+`onLine` runs for every log line before it is stored; return a `LineAnnotation`
+to set a level (color), rewrite or hide the text, or record `set` facts shown in
+the log header. An `Action` returns a string (run via `sh -c`, echoed to the
+log), `{ exec, notify }`, or nothing (the action did its work in JS). Action
+keys that collide with a reserved key are dropped with a warning.
+
+The built-in `cloud-sql-proxy` is the canonical example; a copy authored as a
+user plugin lives at
+[`examples/plugins/cloud-sql-proxy.mjs`](examples/plugins/cloud-sql-proxy.mjs).
+Drop it into `~/.config/gtun/plugins/` and adapt it.

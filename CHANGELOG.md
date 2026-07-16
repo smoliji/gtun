@@ -6,6 +6,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Added
 
+- Tunnel plugins: a `plugin:` field pulls command, ready detection, per-line log
+  processing and key-bound actions from an in-process plugin, so per-tunnel
+  boilerplate written by hand comes from the type instead. Plugins are `.mjs`
+  modules in `~/.config/gtun/plugins/` (or `$XDG_CONFIG_HOME/gtun/plugins/`); a
+  failing plugin is disabled without taking down the app.
+- Built-in `cloud-sql-proxy` plugin: supplies the command from an `instance`, ports
+  default to 5432, marks the tunnel up on the listening line, colors errors and
+  hides blank lines, and adds `y` (copy psql) / `o` (open client) actions.
+- Log workspace: focus the log panel (`Tab`/`l`) for scrollback (`j`/`k`,
+  `PgUp`/`PgDn`, `g`/`G`), a follow toggle (`f`) that auto-scrolls to newest, and
+  regex search (`/`, then `n`/`N` between matches).
 - `done` status for tunnels that exit cleanly (code 0), shown as a green `✓`.
 - Look for the config in `~/.config/gtun/` (or `$XDG_CONFIG_HOME/gtun/`) when none
   is given and the current directory has none.

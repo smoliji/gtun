@@ -6,7 +6,7 @@ Design spec. Approved in brainstorming 2026-07-16.
 
 Keep the current two-panel TUI concept, raise terminal DX on three fronts:
 
-1. **Typed tunnels + plugins** — a `type:` field pulls in a plugin that supplies
+1. **Typed tunnels + plugins** — a `plugin:` field pulls in a plugin that supplies
    command scaffolding, ready detection, per-line log processing and key-bound
    actions, so per-tunnel boilerplate written by hand today comes from the type.
 2. **Log workspace** — the log panel gains scrollback, follow toggle and search,
@@ -14,7 +14,7 @@ Keep the current two-panel TUI concept, raise terminal DX on three fronts:
 3. **A flagship built-in type** — `cloud-sql-proxy`, doubling as the reference
    plugin.
 
-Everything is additive and backward compatible: `type:` is optional; an existing
+Everything is additive and backward compatible: `plugin:` is optional; an existing
 config with a raw `command:` runs unchanged.
 
 ## Non-goals (v2)
@@ -43,7 +43,7 @@ Shipped as a public TS type so authors get autocomplete
 
 ```ts
 export interface Plugin {
-  /** Type name referenced by `type:` in the config. */
+  /** Type name referenced by `plugin:` in the config. */
   name: string;
 
   /** Build the shell command from the config entry + resolved port —
@@ -140,7 +140,7 @@ Config using it:
 ```yaml
 tunnels:
   - name: userapi-sql
-    type: cloud-sql-proxy
+    plugin: cloud-sql-proxy
     instance: box-now-production:europe-west1:userapi-db
     port: 5432
 ```
@@ -243,7 +243,7 @@ the list is focused. The status bar switches its hint set by focus target.
 
 ## Docs
 
-- README: `type:` config section, the `cloud-sql-proxy` example, log workspace
+- README: `plugin:` config section, the `cloud-sql-proxy` example, log workspace
   keys, and a "writing a plugin" section pointing at the shipped type.
 - Ship `examples/plugins/cloud-sql-proxy.mjs`-style reference (the built-in is
   the canonical example) and the `Plugin` TS type in the published package.
