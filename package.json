@@ -1,7 +1,7 @@
 {
   "name": "@smoliji/gtun",
   "version": "0.1.0",
-  "description": "Two-panel TUI to launch, stop and watch GCP tunnels (gcloud IAP, cloud-sql-proxy, custom commands) from a YAML config.",
+  "description": "A TUI to run and watch tunnels (and others) from a YAML config.",
   "type": "module",
   "bin": {
     "gtun": "dist/cli.js"
