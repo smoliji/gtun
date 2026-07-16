@@ -10,7 +10,7 @@ SSH forwards, anything. Quitting shuts every tunnel down.
 │ ◐ analytics-pg          :5433 ││ Listening on 127.0.0.1:5432         │
 │ ○ cache-redis           :6379 ││ ready for new connections           │
 └───────────────────────────────┘└─────────────────────────────────────┘
- ↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · q quit
+ ↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit
 ```
 
 Status: `○ off`, `◐ connecting`, `● up`, `✗ error`.
@@ -61,18 +61,23 @@ gtun                     # auto-detect gtun.config.yaml / gtun.yaml in CWD,
 | `e`            | edit local port (restarts if running; Enter confirm, Esc cancel) |
 | `a`            | start all tunnels                   |
 | `x`            | stop all tunnels                    |
-| `Tab` / `l`    | focus the log panel (see below)     |
+| `Tab` / `l` / `→` | focus the log panel (see below)  |
 | `q` / `Ctrl-C` | quit (stops every tunnel first)     |
 
-A typed tunnel may add its own action keys while it is selected (e.g. the
+The mouse works too: click a tunnel to select it, double-click to start/stop
+it, click the log panel to focus it, and the wheel scrolls the log (over the
+list it moves the selection). Mouse reporting claims clicks for the TUI — hold
+`Shift` (or `Option`/`Alt`, depending on the terminal) to select text natively.
+
+A plugin tunnel may add its own action keys while it is selected (e.g. the
 built-in `cloud-sql-proxy` adds `y` copy psql and `o` open client). They show up
 in the status bar and never override the keys above.
 
 ### Log workspace
 
-The log panel has its own focus. `Tab` (or `l`) moves focus into it, `Tab`
-again (or `Esc` / `h`) returns to the list. These keys apply only while the log
-is focused, so list navigation is unchanged otherwise.
+The log panel has its own focus. `Tab` (or `l` / `→`) moves focus into it, `Tab`
+again (or `Esc` / `h` / `←`) returns to the list. These keys apply only while
+the log is focused, so list navigation is unchanged otherwise.
 
 | Key                        | Action                              |
 | -------------------------- | ----------------------------------- |
@@ -85,7 +90,8 @@ is focused, so list navigation is unchanged otherwise.
 | `Esc`                      | clear search, or return to the list |
 
 Follow is on by default and while the view is at the bottom; scrolling up
-suspends it, `G` or `f` resumes it. The header shows `▶ follow` / `⏸ follow`.
+suspends it, `G` or `f` resumes it. The header shows `▶ following`, or a yellow
+`⏸ paused` while suspended.
 In search, type to filter live, `Enter` locks the query, then `n`/`N` jump
 between highlighted matches; hidden lines (see plugins) stay hidden.
 
@@ -111,7 +117,7 @@ tunnels:
 Tunnels spawn in their own process group, so child processes (e.g. gcloud's
 helpers) are killed cleanly on stop/quit.
 
-### Typed tunnels
+### Plugin tunnels
 
 A `plugin:` field pulls the command, ready detection, log coloring and action
 keys from a plugin, so you configure the tunnel by its fields instead of writing
@@ -126,10 +132,13 @@ tunnels:
 ```
 
 The built-in `cloud-sql-proxy` plugin builds
-`cloud-sql-proxy <instance> --port <port>`, flips the tunnel to `up` on the
-listening line, records the listen address into the log header, colors errors,
-hides blank lines, and adds `y` (copy a psql invocation) and `o` (open a client)
-actions.
+`cloud-sql-proxy <instance> --port <port>` (`privateIp: true` adds
+`--private-ip`), flips the tunnel to `up` on the listening line, records the
+listen address into the log header, colors errors, hides blank lines, and adds
+`y` (copy a psql invocation) and `o` (open a client) actions. Log timestamps are
+trimmed to just the time (the date repeats on every line) and rendered in a gray
+tuned to the terminal background — gtun asks the terminal for its background
+color on startup (OSC 11) and falls back to a mid gray when it gets no answer.
 
 `plugin:` is optional and additive — a tunnel with a raw `command:` and no `plugin:`
 runs exactly as before. When both are present the explicit `command:` wins;

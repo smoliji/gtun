@@ -226,3 +226,22 @@ test('an action key that collides with a reserved key is dropped and warned', as
   mgr.stopAll();
   await tick();
 });
+
+test('left/right arrows switch focus between the list and the log', async () => {
+  const mgr = new TunnelManager([{ name: 'alpha', port: 5432, command: 'sleep 99' }]);
+  const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
+  await tick();
+  assert.match(lastFrame() ?? '', /tab\/→ log/);
+
+  stdin.write('[C'); // right arrow -> log focus
+  await tick();
+  assert.match(lastFrame() ?? '', /h\/←\/esc list/);
+
+  stdin.write('[D'); // left arrow -> back to the list
+  await tick();
+  assert.match(lastFrame() ?? '', /tab\/→ log/);
+
+  unmount();
+  mgr.stopAll();
+  await tick();
+});

@@ -1,12 +1,16 @@
-import React, { useEffect, useReducer, useState } from 'react';
-import { Box, Text, useApp, useInput, useStdout } from 'ink';
+import React, { useEffect, useReducer, useRef, useState } from 'react';
+import { Box, Text, useApp, useInput, useStdin, useStdout } from 'ink';
 import type { Action } from '../types.js';
 import type { TunnelManager } from '../tunnel.js';
-import { TunnelList } from './TunnelList.js';
+import { listWindowStart, TunnelList } from './TunnelList.js';
 import { LogPanel } from './LogPanel.js';
+import { parseMouseEvents, type MouseEvent } from './mouse.js';
+import { timestampGray, type Theme } from './theme.js';
 
 interface Props {
   manager: TunnelManager;
+  /** Terminal background theme; tunes the dim-prefix gray. */
+  theme?: Theme | null;
 }
 
 type Focus = 'list' | 'log';
@@ -19,7 +23,7 @@ const RESERVED_KEYS = new Set([
   'l', 'f', 'n', 'N', 'g', 'G', 'h', '/', // log workspace
 ]);
 
-export function App({ manager }: Props) {
+export function App({ manager, theme = null }: Props) {
   const { exit } = useApp();
   const { stdout } = useStdout();
   const [, forceRender] = useReducer((n: number) => n + 1, 0);
@@ -171,7 +175,7 @@ export function App({ manager }: Props) {
 
   const handleLogKeys = (input: string, key: KeyState) => {
     if (key.escape) return searchMode !== 'off' ? clearSearch() : setFocus('list');
-    if (input === 'h') return setFocus('list');
+    if (input === 'h' || key.leftArrow) return setFocus('list');
     if (input === '/') {
       setSearchMode('input');
       setSearchQuery('');
@@ -198,8 +202,63 @@ export function App({ manager }: Props) {
     if (key.upArrow || input === 'k') return scrollBy(-1);
   };
 
+  // Mouse: click selects a tunnel / focuses a panel, wheel scrolls. The frame
+  // renders on the alternate screen from row 1, so screen rows map directly to
+  // list rows: border(1) + title(2) + margin(3) put the first tunnel on row 4.
+  const FIRST_LIST_ROW = 4;
+  const DOUBLE_CLICK_MS = 400;
+  const { stdin } = useStdin();
+  const lastClick = useRef<{ y: number; at: number } | null>(null);
+  const mouse = useRef<(ev: MouseEvent) => void>(() => {});
+  mouse.current = (ev) => {
+    if (quitting || editing || searchMode === 'input' || ev.type !== 'press') return;
+    const inList = ev.x <= listWidth;
+    if (ev.button === 0) {
+      if (!inList) return setFocus('log');
+      const now = Date.now();
+      const isDouble =
+        lastClick.current !== null &&
+        lastClick.current.y === ev.y &&
+        now - lastClick.current.at < DOUBLE_CLICK_MS;
+      lastClick.current = { y: ev.y, at: now };
+
+      const start = listWindowStart(selected, logRows, tunnels.length);
+      const idx = start + (ev.y - FIRST_LIST_ROW);
+      const onTunnel = idx >= start && idx < Math.min(tunnels.length, start + logRows);
+      if (onTunnel) {
+        setSelected(idx);
+        if (isDouble) {
+          const t = tunnels[idx]!;
+          if (t.status === 'up' || t.status === 'connecting') t.stop();
+          else t.start();
+        }
+      }
+      setFocus('list');
+      return;
+    }
+    if (ev.button === 64 || ev.button === 65) {
+      const dir = ev.button === 64 ? -1 : 1;
+      if (inList) setSelected((s) => Math.min(Math.max(0, s + dir), tunnels.length - 1));
+      else scrollBy(dir * 3);
+    }
+  };
+
+  useEffect(() => {
+    if (!stdin) return;
+    const onData = (data: Buffer | string) => {
+      for (const ev of parseMouseEvents(String(data))) mouse.current(ev);
+    };
+    stdin.on('data', onData);
+    return () => {
+      stdin.off('data', onData);
+    };
+  }, [stdin]);
+
   useInput((input, key) => {
     if (quitting) return;
+    // SGR mouse reports and late OSC replies arrive on stdin too; they must
+    // not leak into key handling (or search input).
+    if (input.includes('[<') || input.includes(']11;')) return;
 
     if (editing) {
       if (key.escape) {
@@ -244,7 +303,7 @@ export function App({ manager }: Props) {
       manager.startAll();
     } else if (input === 'x') {
       manager.stopAll();
-    } else if (input === 'l') {
+    } else if (input === 'l' || key.rightArrow) {
       setFocus('log');
     } else if (input === 'e') {
       if (current) {
@@ -283,6 +342,7 @@ export function App({ manager }: Props) {
           follow={follow}
           focused={focus === 'log'}
           search={{ mode: searchMode, query: searchQuery, matchIndex, matchCount: matches.length }}
+          dimHex={timestampGray(theme)}
         />
       </Box>
       <StatusBar
@@ -303,6 +363,7 @@ type KeyState = {
   ctrl: boolean;
   upArrow: boolean;
   downArrow: boolean;
+  leftArrow: boolean;
   pageUp: boolean;
   pageDown: boolean;
 };
@@ -363,10 +424,10 @@ function hints(focus: Focus, editing: boolean, searchMode: SearchMode, actions: 
   if (editing) return 'type port · enter confirm · esc cancel';
   if (searchMode === 'input') return 'type to filter · enter lock · esc clear';
   if (focus === 'log') {
-    return 'jk/↑↓ scroll · PgUp/PgDn page · g/G top/bottom · f follow · / search · n/N match · h/esc list';
+    return 'jk/↑↓ scroll · PgUp/PgDn page · g/G top/bottom · f follow · / search · n/N match · h/←/esc list';
   }
   const base =
-    '↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab log · q quit';
+    '↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit';
   const actionHints = actions.map((a) => `${a.key} ${a.label}`).join(' · ');
   return actionHints ? `${base} · ${actionHints}` : base;
 }

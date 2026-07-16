@@ -30,6 +30,11 @@ interface Props {
   focused: boolean;
 }
 
+/** First visible index of the windowed list, anchored to keep the selection in view. */
+export function listWindowStart(selected: number, maxRows: number, total: number): number {
+  return Math.min(Math.max(0, selected - maxRows + 1), Math.max(0, total - maxRows));
+}
+
 export function TunnelList({
   tunnels,
   selected,
@@ -40,11 +45,8 @@ export function TunnelList({
   focused,
 }: Props) {
   // Window the list so it never outgrows the terminal (which would re-introduce
-  // the redraw cascade). Anchor the window to keep the selected row in view.
-  const start = Math.min(
-    Math.max(0, selected - maxRows + 1),
-    Math.max(0, tunnels.length - maxRows),
-  );
+  // the redraw cascade).
+  const start = listWindowStart(selected, maxRows, tunnels.length);
   const window = tunnels.slice(start, start + maxRows);
 
   return (

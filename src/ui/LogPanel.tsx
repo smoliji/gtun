@@ -31,9 +31,11 @@ interface Props {
   follow: boolean;
   focused: boolean;
   search: SearchState;
+  /** Color for dim-prefix segments (timestamps), tuned to the terminal theme. */
+  dimHex?: string;
 }
 
-export function LogPanel({ tunnel, lines, follow, focused, search }: Props) {
+export function LogPanel({ tunnel, lines, follow, focused, search, dimHex = '#8a8a8a' }: Props) {
   const facts = tunnel ? Object.values(tunnel.facts) : [];
   const title = tunnel ? `Log — ${tunnel.name}` : 'Log';
   const header = facts.length ? `${title} · ${facts.join(' · ')}` : title;
@@ -55,7 +57,11 @@ export function LogPanel({ tunnel, lines, follow, focused, search }: Props) {
         </Box>
         {tunnel && (
           <Box flexShrink={0}>
-            <Text color="gray"> {follow ? '▶ follow' : '⏸ follow'}</Text>
+            {follow ? (
+              <Text color="gray"> ▶ following</Text>
+            ) : (
+              <Text color="yellow"> ⏸ paused</Text>
+            )}
           </Box>
         )}
       </Box>
@@ -76,20 +82,31 @@ export function LogPanel({ tunnel, lines, follow, focused, search }: Props) {
         {lines.length === 0 ? (
           <Text color="gray">no output yet</Text>
         ) : (
-          lines.map((l, i) => <LogRow key={i} line={l} highlight={highlight} />)
+          lines.map((l, i) => <LogRow key={i} line={l} highlight={highlight} dimHex={dimHex} />)
         )}
       </Box>
     </Box>
   );
 }
 
-function LogRow({ line, highlight }: { line: StoredLine; highlight: string }) {
+function LogRow({
+  line,
+  highlight,
+  dimHex,
+}: {
+  line: StoredLine;
+  highlight: string;
+  dimHex: string;
+}) {
   const color = line.level ? LEVEL_COLOR[line.level] : STREAM_COLOR[line.stream];
   const segments = segmentize(line.text, highlight, line.dimPrefix ?? 0);
   return (
     <Text wrap="truncate-end">
       {segments.map((s, i) => (
-        <Text key={i} color={s.dim ? undefined : color} dimColor={s.dim} inverse={s.match}>
+        // A fixed hex gray, not a palette color: 'gray' (bright black) renders
+        // near-black on many light themes and the faint attribute alone is
+        // often a no-op. The exact shade adapts to the detected theme.
+        <Text key={i} color={s.dim ? dimHex : color} dimColor={s.dim} inverse={s.match}>
           {s.text}
         </Text>
       ))}

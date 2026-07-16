@@ -7,6 +7,8 @@ import { ConfigError, DEFAULT_CONFIG_NAMES, loadConfig, resolveConfigPath } from
 import { loadPlugins } from './plugins/index.js';
 import { TunnelManager } from './tunnel.js';
 import { App } from './ui/App.js';
+import { disableMouseReporting, enableMouseReporting } from './ui/mouse.js';
+import { detectTheme } from './ui/theme.js';
 
 const HELP = `gtun — launch, stop and watch GCP tunnels from a YAML config
 
@@ -21,7 +23,10 @@ Keys:
   ↑↓ / j k   move        s   start/stop selected
   e          edit port   r   restart selected
   a          start all   x   stop all
+  tab / → ←  focus the log / back to the list (scroll, f follow, / search)
   q / Ctrl-C quit (stops every tunnel first)
+
+Mouse: click selects a tunnel / focuses a panel, wheel scrolls the log.
 `;
 
 function configHomeDir(): string {
@@ -41,9 +46,11 @@ function fail(msg: string): never {
 // cascades a fresh copy down the screen.
 function enterAltScreen(): void {
   if (process.stdout.isTTY) process.stdout.write('\x1b[?1049h\x1b[H');
+  enableMouseReporting();
 }
 
 function leaveAltScreen(): void {
+  disableMouseReporting();
   if (process.stdout.isTTY) process.stdout.write('\x1b[?1049l');
 }
 
@@ -80,8 +87,14 @@ async function main() {
     fail(`failed to load ${path}: ${(err as Error).message}`);
   }
 
+  // Ask for the background color before Ink takes over the terminal, so the
+  // timestamp gray can adapt to a light or dark theme.
+  const theme = await detectTheme();
+
   enterAltScreen();
-  const { waitUntilExit } = render(<App manager={manager} />, { exitOnCtrlC: false });
+  const { waitUntilExit } = render(<App manager={manager} theme={theme} />, {
+    exitOnCtrlC: false,
+  });
 
   // Last-resort cleanup if the process is terminated outside the TUI.
   const hardStop = () => {

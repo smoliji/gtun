@@ -58,6 +58,30 @@ test('cloud-sql-proxy builds the proxy command from instance and port', () => {
   assert.equal(cloudSqlProxy.defaultPort, 5432);
 });
 
+test('cloud-sql-proxy adds --private-ip when the config asks for it', () => {
+  assert.equal(
+    cloudSqlProxy.command(ctx({ config: { instance: 'p:r:d', privateIp: true } })),
+    'cloud-sql-proxy --private-ip p:r:d --port 5432',
+  );
+});
+
+test('cloud-sql-proxy drops the date and dims the remaining time prefix', () => {
+  const onLine = cloudSqlProxy.onLine!;
+  assert.deepEqual(
+    onLine({ text: '2026/07/16 13:00:00 Listening on 127.0.0.1:5432', stream: 'err' }, ctx()),
+    {
+      text: '13:00:00 Listening on 127.0.0.1:5432',
+      dimPrefix: 9,
+      level: 'ok',
+      set: { addr: '127.0.0.1:5432' },
+    },
+  );
+  assert.deepEqual(
+    onLine({ text: '2026/07/16 13:00:00 some ordinary output', stream: 'err' }, ctx()),
+    { text: '13:00:00 some ordinary output', dimPrefix: 9 },
+  );
+});
+
 test('cloud-sql-proxy ready matches both listening phrases', () => {
   const ready = cloudSqlProxy.ready as RegExp;
   assert.ok(ready.test('Listening on 127.0.0.1:5432'));

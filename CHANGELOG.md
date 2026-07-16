@@ -8,15 +8,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 - Tunnel plugins: a `plugin:` field pulls command, ready detection, per-line log
   processing and key-bound actions from an in-process plugin, so per-tunnel
-  boilerplate written by hand comes from the type instead. Plugins are `.mjs`
+  boilerplate written by hand comes from the plugin instead. Plugins are `.mjs`
   modules in `~/.config/gtun/plugins/` (or `$XDG_CONFIG_HOME/gtun/plugins/`); a
   failing plugin is disabled without taking down the app.
-- Built-in `cloud-sql-proxy` plugin: supplies the command from an `instance`, ports
-  default to 5432, marks the tunnel up on the listening line, colors errors and
-  hides blank lines, and adds `y` (copy psql) / `o` (open client) actions.
-- Log workspace: focus the log panel (`Tab`/`l`) for scrollback (`j`/`k`,
+- Built-in `cloud-sql-proxy` plugin: supplies the command from an `instance`
+  (plus optional `privateIp: true` for `--private-ip`), ports default to 5432,
+  marks the tunnel up on the listening line, colors errors, trims log
+  timestamps to just the time and dims them, hides blank lines, and adds
+  `y` (copy psql) / `o` (open client) actions.
+- Log workspace: focus the log panel (`Tab`/`l`/`→`) for scrollback (`j`/`k`,
   `PgUp`/`PgDn`, `g`/`G`), a follow toggle (`f`) that auto-scrolls to newest, and
   regex search (`/`, then `n`/`N` between matches).
+- Mouse support: click a tunnel to select it, double-click to start/stop it,
+  click the log panel to focus it, wheel scrolls the log (over the list it
+  moves the selection).
+- Plugins can dim part of a log line via `LineAnnotation.dimPrefix` — rendered
+  in a gray tuned to the terminal background, detected on startup via an OSC 11
+  query (mid-gray fallback when the terminal doesn't answer, e.g. under tmux).
 - `done` status for tunnels that exit cleanly (code 0), shown as a green `✓`.
 - Look for the config in `~/.config/gtun/` (or `$XDG_CONFIG_HOME/gtun/`) when none
   is given and the current directory has none.
