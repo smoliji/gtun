@@ -1,0 +1,12 @@
+# Custom plugin. `plugins/mock-service.mjs` is a small self-contained plugin — it
+# fakes a local service (no cloud needed) so you can see how a plugin builds the
+# command from config fields and reads the output.
+#
+# gtun loads plugins only from ~/.config/gtun/plugins/, so copy it there first:
+#   cp plugins/mock-service.mjs ~/.config/gtun/plugins/
+tunnels:
+  # `plugin:` references it by name. `service` is a passthrough field the plugin
+  # reads to build its command.
+  - name: My Service
+    plugin: mock-service
+    service: my-service

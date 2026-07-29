@@ -139,9 +139,9 @@ Config using it:
 
 ```yaml
 tunnels:
-  - name: userapi-sql
+  - name: orders-db
     plugin: cloud-sql-proxy
-    instance: box-now-production:europe-west1:userapi-db
+    instance: acme-prod:europe-west1:orders-db
     port: 5432
 ```
 
@@ -169,7 +169,7 @@ tunnels:
   (color), optional rewritten text, hide flag, and merges `set` facts into the
   tunnel's `facts`. `onLine` runs in a try/catch; a throw keeps the raw line.
 - **Facts.** `facts` render in the log panel header:
-  `Log — userapi-sql · 127.0.0.1:5432`.
+  `Log — orders-db · 127.0.0.1:5432`.
 - **Actions.** Action keys fire while the list is focused (a tunnel is selected)
   and are listed in the status bar. They must not collide with reserved keys —
   list nav/control (`s r e a x q j k` + arrows) or the log-workspace keys

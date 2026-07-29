@@ -39,7 +39,7 @@ pnpm link --global   # optional: puts `gtun` on your PATH
 Or run without building:
 
 ```sh
-pnpm dev ./examples/gtun.config.yaml
+pnpm dev ./examples/simple/gtun.config.yaml
 ```
 
 ## Usage
@@ -97,7 +97,8 @@ between highlighted matches; hidden lines (see plugins) stay hidden.
 
 ## Config
 
-See [`examples/gtun.config.yaml`](examples/gtun.config.yaml). Each tunnel has a
+See the [`examples/`](examples/) directory — one config per scenario (`gcloud`,
+`gcloud-raw`, `gcloud-ssh`, `plugin`, `simple`). Each tunnel has a
 `name`, a `command` and a local `port`:
 
 ```yaml
@@ -125,9 +126,9 @@ the command by hand:
 
 ```yaml
 tunnels:
-  - name: userapi-sql
+  - name: orders-db
     plugin: cloud-sql-proxy
-    instance: box-now-production:europe-west1:userapi-db
+    instance: acme-prod:europe-west1:orders-db
     port: 5432   # optional — cloud-sql-proxy defaults to 5432
 ```
 
@@ -175,7 +176,9 @@ the log header. An `Action` returns a string (run via `sh -c`, echoed to the
 log), `{ exec, notify }`, or nothing (the action did its work in JS). Action
 keys that collide with a reserved key are dropped with a warning.
 
-The built-in `cloud-sql-proxy` is the canonical example; a copy authored as a
-user plugin lives at
-[`examples/plugins/cloud-sql-proxy.mjs`](examples/plugins/cloud-sql-proxy.mjs).
-Drop it into `~/.config/gtun/plugins/` and adapt it.
+The built-in `cloud-sql-proxy` is the canonical example. For a minimal
+self-contained one, see
+[`examples/plugin/plugins/mock-service.mjs`](examples/plugin/plugins/mock-service.mjs)
+and its [config](examples/plugin/gtun.config.yaml) — a small plugin that fakes a
+local service, so it runs offline. Drop the file into `~/.config/gtun/plugins/`
+and adapt it.

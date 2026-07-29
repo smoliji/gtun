@@ -1,0 +1,7 @@
+# gcloud + built-in plugin. The `cloud-sql-proxy` plugin ships with gtun: it
+# builds the command from `instance`, defaults the port to 5432, marks the tunnel
+# up on the listening line, colors errors and adds `y` (copy psql) / `o` (open).
+tunnels:
+  - name: Cloud SQL
+    plugin: cloud-sql-proxy
+    instance: PROJECT:REGION:INSTANCE

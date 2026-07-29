@@ -1,0 +1,8 @@
+# The same Cloud SQL tunnel by hand — a raw `command`, no plugin. Equivalent to
+# the `gcloud` example, just more to write and without the plugin's log
+# processing and action keys.
+tunnels:
+  - name: Cloud SQL
+    command: cloud-sql-proxy PROJECT:REGION:DATABASE --port ${port}
+    port: 5432
+    readyPattern: "Listening on|ready for new connections"
