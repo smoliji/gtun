@@ -28,9 +28,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - `done` status for tunnels that exit cleanly (code 0), shown as a green `✓`.
 - Look for the config in `~/.config/gtun/` (or `$XDG_CONFIG_HOME/gtun/`) when none
   is given and the current directory has none.
+- Project page under `docs/` (served via GitHub Pages) with a clickable, static
+  recreation of the TUI and a light/dark theme that follows the system.
 
 ### Changed
 
+- Reworked the README: a rendered two-panel hero, compact key reference, and a
+  link to the demo page.
 - Reorganized `examples/` into one config per scenario (`gcloud`, `gcloud-raw`,
   `gcloud-ssh`, `plugin`, `simple`), with a minimal self-contained plugin under
   `examples/plugin/`.

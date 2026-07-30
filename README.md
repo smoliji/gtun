@@ -1,105 +1,60 @@
+<div align="center">
+
 # gtun
 
-A two-panel terminal UI to launch, stop and watch tunnels from a single YAML
-config. Each tunnel is just a command: `gcloud` IAP tunnels, `cloud-sql-proxy`,
-SSH forwards, anything. Quitting shuts every tunnel down.
+**Every tunnel in one place, one keystroke away.**
+
+A two-panel terminal UI for the tunnels you juggle every day: `gcloud` IAP,
+`cloud-sql-proxy`, SSH forwards, whatever you can run from a shell. Start them,
+stop them, watch their logs. Quit gtun and every tunnel goes down with it.
+
+</div>
 
 ```
-┌ Tunnels ──────────────────────┐┌ Log — orders-db ────────────────────┐
-│ ● orders-db             :5432 ││ $ cloud-sql-proxy …:orders-db       │
-│ ◐ analytics-pg          :5433 ││ Listening on 127.0.0.1:5432         │
-│ ○ cache-redis           :6379 ││ ready for new connections           │
-└───────────────────────────────┘└─────────────────────────────────────┘
+╭───────────────────────╮╭────────────────────────────────────────────────────────────╮
+│ Tunnels               ││ Log — orders-db                                ▶ following │
+│                       ││                                                            │
+│ ● orders-db     :5432 ││ $ cloud-sql-proxy acme-prod:eu-west1:orders-db --port 5432 │
+│ ◐ analytics-pg  :5433 ││ Listening on 127.0.0.1:5432                                │
+│ ○ cache-redis   :6379 ││ ready for new connections                                  │
+│ ✓ migrate-job   :5000 ││                                                            │
+│ ✗ legacy-api    :8080 ││                                                            │
+╰───────────────────────╯╰────────────────────────────────────────────────────────────╯
  ↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit
 ```
 
-Status: `○ off`, `◐ connecting`, `● up`, `✗ error`.
+<div align="center"><sub>
 
-## Install
+`○ off` · `◐ connecting` · `● up` · `✓ done` · `✗ error`
 
-Published to GitHub Packages as `@smoliji/gtun`. Point the scope at the GitHub
-registry and authenticate with a GitHub token (a classic PAT with `read:packages`
-works), then install globally:
+</sub></div>
 
-```sh
-echo "@smoliji:registry=https://npm.pkg.github.com" >> ~/.npmrc
-echo "//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN" >> ~/.npmrc
+<div align="center">
 
-npm install -g @smoliji/gtun   # puts `gtun` on your PATH
-```
+**[▶ Try the interactive demo](https://smoliji.github.io/gtun/)**
 
-### From source
+</div>
 
-```sh
-pnpm install
-pnpm build
-pnpm link --global   # optional: puts `gtun` on your PATH
-```
+- **One screen.** Every tunnel's status and its log, side by side.
+- **Just a command.** A tunnel is a shell line with `${port}` in it. No wrapper process, nothing extra to install.
+- **Clean shutdown.** Each tunnel runs in its own process group, so quitting takes the whole tree down with it.
+- **Plugins** for the tools you run constantly. `cloud-sql-proxy` ships built in.
 
-Or run without building:
+## Quick start
+
+You don't need any cloud access to try it. The bundled demo runs a few local
+processes so you can poke at the UI right away:
 
 ```sh
-pnpm dev ./examples/simple/gtun.config.yaml
+git clone https://github.com/smoliji/gtun && cd gtun
+pnpm install && pnpm dev examples/simple/gtun.config.yaml
 ```
 
-## Usage
+Move with `↑↓`, press `s` to start a tunnel, `Tab` to drop into its log.
 
-```sh
-gtun [config]            # positional path
-gtun --config <path>     # or explicit flag
-gtun                     # auto-detect gtun.config.yaml / gtun.yaml in CWD,
-                         # then in ~/.config/gtun/ (or $XDG_CONFIG_HOME/gtun/)
-```
+## Configure
 
-## Keys
-
-| Key            | Action                              |
-| -------------- | ----------------------------------- |
-| `↑`/`↓` `j`/`k`| move selection                      |
-| `s` / `Enter`  | start or stop the selected tunnel   |
-| `r`            | restart the selected tunnel         |
-| `e`            | edit local port (restarts if running; Enter confirm, Esc cancel) |
-| `a`            | start all tunnels                   |
-| `x`            | stop all tunnels                    |
-| `Tab` / `l` / `→` | focus the log panel (see below)  |
-| `q` / `Ctrl-C` | quit (stops every tunnel first)     |
-
-The mouse works too: click a tunnel to select it, double-click to start/stop
-it, click the log panel to focus it, and the wheel scrolls the log (over the
-list it moves the selection). Mouse reporting claims clicks for the TUI — hold
-`Shift` (or `Option`/`Alt`, depending on the terminal) to select text natively.
-
-A plugin tunnel may add its own action keys while it is selected (e.g. the
-built-in `cloud-sql-proxy` adds `y` copy psql and `o` open client). They show up
-in the status bar and never override the keys above.
-
-### Log workspace
-
-The log panel has its own focus. `Tab` (or `l` / `→`) moves focus into it, `Tab`
-again (or `Esc` / `h` / `←`) returns to the list. These keys apply only while
-the log is focused, so list navigation is unchanged otherwise.
-
-| Key                        | Action                              |
-| -------------------------- | ----------------------------------- |
-| `j`/`k` `↑`/`↓`            | scroll a line                       |
-| `PgUp`/`PgDn` `Ctrl-U`/`Ctrl-D` | scroll a page                  |
-| `g` / `G`                  | jump to top / bottom                |
-| `f`                        | toggle follow (auto-scroll to newest) |
-| `/`                        | search (regex, case-insensitive)    |
-| `n` / `N`                  | next / previous match               |
-| `Esc`                      | clear search, or return to the list |
-
-Follow is on by default and while the view is at the bottom; scrolling up
-suspends it, `G` or `f` resumes it. The header shows `▶ following`, or a yellow
-`⏸ paused` while suspended.
-In search, type to filter live, `Enter` locks the query, then `n`/`N` jump
-between highlighted matches; hidden lines (see plugins) stay hidden.
-
-## Config
-
-See the [`examples/`](examples/) directory — one config per scenario (`gcloud`,
-`gcloud-raw`, `gcloud-ssh`, `plugin`, `simple`). Each tunnel has a
-`name`, a `command` and a local `port`:
+A config is a list of tunnels. Each one has a `name`, a `command` and a local `port`:
 
 ```yaml
 tunnels:
@@ -109,76 +64,139 @@ tunnels:
     readyPattern: "Listening on|ready for new connections"
 ```
 
-- `command` runs via `sh -c`; `${port}` is replaced with the current local port.
-- `readyPattern` (optional regex, case-insensitive) is matched against each log
-  line to flip the tunnel to `up`. Without it, the tunnel is `up` once it has
-  stayed alive briefly.
-- `env` (optional) adds environment variables for the process.
+- `command` runs through `sh -c`. `${port}` is replaced with the current local port, which you can change live with `e`.
+- `readyPattern` is an optional case-insensitive regex. The first log line it matches flips the tunnel to `● up`. Leave it out and a tunnel counts as up once it has stayed alive for a moment.
+- `env` is an optional map of extra environment variables.
 
-Tunnels spawn in their own process group, so child processes (e.g. gcloud's
-helpers) are killed cleanly on stop/quit.
+gtun looks for `gtun.config.yaml` (or `gtun.yaml`) in the current directory, then
+in `~/.config/gtun/`. Or just pass a path: `gtun path/to/config.yaml`.
 
-### Plugin tunnels
+More scenarios (raw `gcloud`, an SSH jump box, plugins) live in
+[`examples/`](examples/).
+
+## Keys
+
+| Key             | Action                                |
+| --------------- | ------------------------------------- |
+| `↑` `↓` `j` `k` | move selection                        |
+| `s` / `Enter`   | start or stop the tunnel              |
+| `r`             | restart                               |
+| `e`             | edit local port (restarts if running) |
+| `a` / `x`       | start all / stop all                  |
+| `Tab` `l` `→`   | focus the log panel                   |
+| `q` / `Ctrl-C`  | quit (stops every tunnel first)       |
+
+The mouse works too: click to select, double-click to start or stop, click the
+log to focus it, wheel to scroll. Hold `Shift` (or `Option`/`Alt`, depending on
+your terminal) to select text natively instead.
+
+<details>
+<summary><b>Log workspace</b>: scrollback, follow and search inside the log panel</summary>
+
+<br>
+
+`Tab` (or `l` / `→`) moves focus into the log. `Tab` again (or `Esc` / `h` /
+`←`) hands it back to the list. These keys only do anything while the log is
+focused, so list navigation is untouched otherwise.
+
+| Key                             | Action                                |
+| ------------------------------- | ------------------------------------- |
+| `j` `k` `↑` `↓`                 | scroll a line                         |
+| `PgUp` `PgDn` `Ctrl-U` `Ctrl-D` | scroll a page                         |
+| `g` / `G`                       | jump to top / bottom                  |
+| `f`                             | toggle follow (auto-scroll to newest) |
+| `/`                             | search (regex, case-insensitive)      |
+| `n` / `N`                       | next / previous match                 |
+| `Esc`                           | clear search, or return to the list   |
+
+Follow stays on while you're sitting at the bottom of the log. Scroll up and it
+pauses; `G` or `f` turns it back on. The header shows `▶ following`, or a yellow
+`⏸ paused` while it's suspended. In search, type to filter live, press `Enter` to
+lock the query, then walk between matches with `n`/`N`.
+
+</details>
+
+## Plugins
 
 A `plugin:` field pulls the command, ready detection, log coloring and action
-keys from a plugin, so you configure the tunnel by its fields instead of writing
-the command by hand:
+keys out of a plugin, so you describe a tunnel with a few fields instead of
+hand-writing the command:
 
 ```yaml
 tunnels:
   - name: orders-db
     plugin: cloud-sql-proxy
     instance: acme-prod:europe-west1:orders-db
-    port: 5432   # optional — cloud-sql-proxy defaults to 5432
+    port: 5432   # optional, defaults to 5432
 ```
 
-The built-in `cloud-sql-proxy` plugin builds
-`cloud-sql-proxy <instance> --port <port>` (`privateIp: true` adds
-`--private-ip`), flips the tunnel to `up` on the listening line, records the
-listen address into the log header, colors errors, hides blank lines, and adds
-`y` (copy a psql invocation) and `o` (open a client) actions. Log timestamps are
-trimmed to just the time (the date repeats on every line) and rendered in a gray
-tuned to the terminal background — gtun asks the terminal for its background
-color on startup (OSC 11) and falls back to a mid gray when it gets no answer.
+The built-in `cloud-sql-proxy` plugin builds the command from `instance` (set
+`privateIp: true` to add `--private-ip`), marks the tunnel up on the listening
+line, colors errors, trims and dims the log timestamps, and binds `y` (copy a
+psql invocation) and `o` (open a client) while the tunnel is selected. Plugin
+keys show up in the status bar and can't clobber the keys above.
 
-`plugin:` is optional and additive — a tunnel with a raw `command:` and no `plugin:`
-runs exactly as before. When both are present the explicit `command:` wins;
-likewise an explicit `readyPattern:` overrides the plugin's ready check, and
-`port:` overrides the plugin's default. Extra keys like `instance:` are passed
-through to the plugin.
+`plugin:` is additive. A tunnel with a plain `command:` behaves exactly as it did
+before, and anything you set explicitly (`command:`, `readyPattern:`, `port:`)
+wins over the plugin's version.
 
-## Writing a plugin
+<details>
+<summary><b>Writing a plugin</b>: one typed <code>.mjs</code> module</summary>
 
-A plugin is an ES module (`.mjs`) in `~/.config/gtun/plugins/` (respecting
-`$XDG_CONFIG_HOME`) that default-exports a `Plugin` object, or an array of them.
-gtun scans that directory on startup and registers each by `name`; a user plugin
-may override a built-in of the same name. A plugin that throws on import is
-disabled with a visible message and the rest of the app keeps running.
+<br>
 
-The `Plugin` type is published with the package, so authors get autocomplete:
+Drop an ES module into `~/.config/gtun/plugins/` (it respects `$XDG_CONFIG_HOME`)
+that default-exports a `Plugin`, or an array of them. gtun scans the directory at
+startup and registers each by `name`. A user plugin can shadow a built-in of the
+same name, and one that throws while importing is disabled with a visible message
+instead of taking the whole app down. The `Plugin` type ships with the package,
+so you get autocomplete:
 
 ```ts
 import type { Plugin } from '@smoliji/gtun';
 
-export interface Plugin {
-  name: string;                         // referenced by `plugin:` in the config
-  command(ctx: TunnelContext): string;  // the command you'd otherwise hand-write
-  defaultPort?: number;                 // used when the config omits `port`
-  ready?: RegExp | ((line: string, ctx: TunnelContext) => boolean);
-  onLine?(line: LogLine, ctx: TunnelContext): LineAnnotation | void;
-  actions?: Action[];                   // key -> action while the tunnel is selected
-}
+export default {
+  name: 'cloud-sql-proxy',                // referenced by `plugin:` in the config
+  command: (ctx) => `cloud-sql-proxy ${ctx.config.instance} --port ${ctx.port}`,
+  defaultPort: 5432,                      // used when the config omits `port`
+  ready: /Listening on/,                  // RegExp, or (line, ctx) => boolean
+  onLine: (line, ctx) => { /* color, rewrite, hide, or record a header fact */ },
+  actions: [/* key -> action while the tunnel is selected */],
+} satisfies Plugin;
 ```
 
-`onLine` runs for every log line before it is stored; return a `LineAnnotation`
-to set a level (color), rewrite or hide the text, or record `set` facts shown in
-the log header. An `Action` returns a string (run via `sh -c`, echoed to the
-log), `{ exec, notify }`, or nothing (the action did its work in JS). Action
-keys that collide with a reserved key are dropped with a warning.
+`onLine` runs on every log line before it's stored. Return a `LineAnnotation` to
+set a color level, rewrite or hide the text, or record a fact for the log header.
+An `Action` returns a shell string (gtun runs it through `sh -c` and echoes it),
+an `{ exec, notify }` object, or nothing at all when it already did its work in
+JS.
 
-The built-in `cloud-sql-proxy` is the canonical example. For a minimal
-self-contained one, see
+The built-in `cloud-sql-proxy` is the reference implementation. For something
+minimal that runs offline, copy
 [`examples/plugin/plugins/mock-service.mjs`](examples/plugin/plugins/mock-service.mjs)
-and its [config](examples/plugin/gtun.config.yaml) — a small plugin that fakes a
-local service, so it runs offline. Drop the file into `~/.config/gtun/plugins/`
-and adapt it.
+into `~/.config/gtun/plugins/` and hack on it.
+
+</details>
+
+## Install
+
+Published to GitHub Packages as `@smoliji/gtun`. Point the scope at the registry,
+authenticate with a GitHub token (a classic PAT with `read:packages` does the
+job), then install it globally:
+
+```sh
+echo "@smoliji:registry=https://npm.pkg.github.com" >> ~/.npmrc
+echo "//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN" >> ~/.npmrc
+
+npm install -g @smoliji/gtun   # puts `gtun` on your PATH
+```
+
+From source: `pnpm install && pnpm build && pnpm link --global`.
+
+---
+
+<div align="center"><sub>
+
+Requires Node ≥ 22 · [Changelog](CHANGELOG.md)
+
+</sub></div>
