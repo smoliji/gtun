@@ -1,29 +1,42 @@
 # Simple gtun config — works out of the box, no cloud access needed.
 # Run with: pnpm dev ./examples/simple/gtun.config.yaml
 #
-# Every command runs via `sh -c` and `${port}` is substituted with the
-# (editable) local port. These tunnels only spawn local processes so you can
-# play with the UI — start/stop, edit ports, watch logs — without any real
-# infrastructure.
+# Every command runs via `sh -c`; `${port}` and the other declared params are
+# substituted with their current values. These tunnels only spawn local
+# processes so you can play with the UI — start/stop, change params (→), watch
+# logs (tab) — without any real infrastructure.
 tunnels:
   # A real local listener. `up` once it prints the serving line.
   - name: http
+    group: servers
+    command: python3 -m http.server ${port} --bind ${bind}
+    port: 8000
+    readyPattern: "Serving HTTP"
+    params:
+      bind: { type: choice, label: Bind to, options: [127.0.0.1, 0.0.0.0], default: 127.0.0.1 }
+
+  # The same port as `http`: starting both fails, S stops `http` and starts this one.
+  - name: http-alt
+    group: servers
     command: python3 -m http.server ${port}
     port: 8000
     readyPattern: "Serving HTTP"
 
-  # Logs a line and stays alive. No readyPattern -> `up` once it survives briefly.
-  - name: idle
-    command: sh -c 'echo "listening on ${port}"; sleep 100000'
-    port: 9001
-
   # Shows the connecting -> up transition: waits, then prints the ready line.
   - name: slow
-    command: sh -c 'echo connecting; sleep 3; echo "ready for new connections"; sleep 100000'
+    group: servers
+    command: sh -c 'echo connecting; sleep ${delay}; echo "ready for new connections"; sleep 100000'
     port: 9002
     readyPattern: "ready for new connections"
+    params:
+      delay: { type: number, label: Connect delay (s), default: 3 }
 
   # Exits immediately -> ends up in the error state. Handy to see `✗`.
   - name: failing
     command: sh -c 'echo "boom"; exit 1'
-    port: 9003
+
+  # No port, a duration with a countdown; done (✓) when the time is up.
+  - name: timer
+    command: sleep ${for}
+    params:
+      for: { type: duration, label: Sleep for, default: 2m, presets: [1m, 2m, 5m], countdown: true }

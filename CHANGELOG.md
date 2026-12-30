@@ -6,6 +6,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Added
 
+- Named, typed params: `params:` declares values a command takes as `${name}`
+  (string, number, port, boolean, choice, duration), each with a label and a
+  default. They show in the right panel and are changed there for the session;
+  a running tunnel restarts only when its command changes.
+- Groups: `group:` sorts tunnels into sections, in the order a group first
+  appears; tunnels without one fall into `default`.
+- Port clash protection: starting a tunnel on a port another running tunnel
+  holds fails right away, `S` stops the holder and starts the new one, and
+  start all skips such tunnels.
+- Help card on `?`, a header with counts per status, uptime and countdowns in
+  the list, and a preview of the command a param change would run.
 - Tunnel plugins: a `plugin:` field pulls command, ready detection, per-line log
   processing and key-bound actions from an in-process plugin, so per-tunnel
   boilerplate written by hand comes from the plugin instead. Plugins are `.mjs`
@@ -33,6 +44,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Changed
 
+- `port` is optional: a tunnel without one (a login command, `caffeinate`)
+  needs no fake port. The port is edited in the params panel (`→`) instead of
+  with `e`, and the log search filters lines instead of jumping between matches.
+- The `cloud-sql-proxy` plugin declares its params (`instance`, `privateIp`,
+  `port`), `y` copies a `mysql` command on port 3306, and `o` opens `postgres://`
+  or `mysql://` by port. Plugins get the values as `ctx.params`.
 - Reworked the README: a wordmark and an animated demo rendered from gtun's own
   UI (`assets/demo/make.sh`, checked in CI), a compact key reference, and a link
   to the demo page.

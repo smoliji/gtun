@@ -1,6 +1,6 @@
 {
   "name": "@smoliji/gtun",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A TUI to run and watch tunnels (and others) from a YAML config.",
   "type": "module",
   "bin": {

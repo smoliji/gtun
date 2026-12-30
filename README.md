@@ -14,14 +14,14 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/demo-light.svg">
-    <img alt="gtun with six tunnels: two databases up, one connecting, a redis forward off, a finished migration job and a failed IAP tunnel. The selection moves down the list and back, Tab focuses the log of orders-db, / searches it for accept, Enter locks the search on the first match, Esc clears it and Tab returns to the list. The bar under the window lights each key as it is pressed." src="assets/demo-light.svg" width="876">
+    <img alt="gtun with six tunnels in three groups: two databases up, one connecting, a redis forward off, a failed IAP tunnel and a finished migration job. The selection moves down to the redis forward, → enters its params, ↑ selects the zone, Enter opens it, → picks the next zone and Enter applies it, so the command preview and the list mark the change. ← returns to the list, the selection moves to the failed tunnel and ? opens the key reference. The bar under the window lights each key as it is pressed." src="assets/demo-light.svg" width="876">
   </picture>
   <br>
   <sub>Made-up tunnels, rendered by <a href="assets/demo/make.sh">assets/demo/make.sh</a> · <a href="https://smoliji.github.io/gtun/">interactive demo</a></sub>
 </p>
 
-Each tunnel is a shell command with `${port}` in it, so gtun needs no wrapper
-and nothing extra installed. Every tunnel runs in its own process group, and
+Each tunnel is a shell command with `${port}` (or any other named param) in it,
+so gtun needs no wrapper and nothing extra installed. Every tunnel runs in its own process group, and
 quitting gtun takes all of them down with their children. Plugins add ready
 detection, log coloring and keys for the tools you run every day;
 `cloud-sql-proxy` ships built in.
@@ -38,23 +38,61 @@ git clone https://github.com/smoliji/gtun && cd gtun
 pnpm install && pnpm dev examples/simple/gtun.config.yaml
 ```
 
-Move with <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>s</kbd> to start a tunnel and <kbd>Tab</kbd> to read its log.
+Move with <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to start a tunnel, <kbd>→</kbd> to change its params and <kbd>Tab</kbd> to read its log.
 
 ## Configure
 
-A config is a list of tunnels. Each one has a `name`, a `command` and a local `port`:
+A config is a list of tunnels. Each one has a `name` and a `command`:
 
 ```yaml
 tunnels:
   - name: orders-db
+    group: acme
     command: cloud-sql-proxy acme-prod:europe-west1:orders-db --port ${port}
     port: 5432
     readyPattern: "Listening on|ready for new connections"
 ```
 
-- `command` runs through `sh -c`. `${port}` is replaced with the current local port, which you can change live with `e`.
+- `command` runs through `sh -c`. `${port}` and every other declared param is replaced with its current value; anything else, such as `$HOME`, is left to the shell.
+- `port` is optional. It is shorthand for a param of type `port` and is what the list shows next to the name. Only one process can listen on a local port, so starting a second tunnel on a port that another one holds fails right away; <kbd>S</kbd> stops the holder and starts the new one.
+- `group` is optional. Tunnels without one fall into `default`. Groups are listed in the order their first tunnel appears in the file.
 - `readyPattern` is an optional case-insensitive regex. The first log line it matches flips the tunnel to `● up`. Leave it out and a tunnel counts as up once it has stayed alive for a moment.
 - `env` is an optional map of extra environment variables.
+
+### Params
+
+`params` declares named values a command takes. Each shows in the right panel
+with its label and default, and can be changed there for the session (the file
+is never rewritten). A running tunnel restarts only when the change alters its
+command.
+
+```yaml
+  - name: stage-redis
+    command: 'gcloud compute ssh ${vm} --zone=${zone} --ssh-flag="-N -L ${port}:10.0.0.7:6379"'
+    port: 6379
+    params:
+      vm: { label: Jump host, default: jumper }
+      zone: { type: choice, label: Zone, options: [europe-west3-a, europe-west3-c], default: europe-west3-c }
+
+  - name: caffeinate
+    command: caffeinate -u -t ${awake}
+    params:
+      awake: { type: duration, label: Stay awake for, default: 1h, presets: [30m, 1h, 2h], countdown: true }
+```
+
+| Type       | Value                       | Edited with                       | In the command                |
+| ---------- | --------------------------- | --------------------------------- | ----------------------------- |
+| `string`   | any text (the default type) | typing                            | as written                    |
+| `number`   | a number                    | digits, `←` `→` step by one       | as written                    |
+| `port`     | 1–65535                     | digits, `←` `→` step by one       | as written                    |
+| `boolean`  | `true` / `false`            | `Space` or `←` `→`                | `flag:` text when on, else nothing (`true`/`false` without a flag) |
+| `choice`   | one of `options`            | `←` `→`, or `1`–`9`               | as written                    |
+| `duration` | `90`, `45m`, `1h30m`        | `←` `→` through `presets`, typing | seconds                       |
+
+`label` names the param in the panel, `default` is its value (a top-level key of
+the same name, like `port: 5432`, sets it too). `primary: true` picks the param
+the list shows; without it the list shows the port, or the only param.
+`countdown: true` on a duration shows the time left while the tunnel is up.
 
 gtun looks for `gtun.config.yaml` (or `gtun.yaml`) in the current directory, then
 in `~/.config/gtun/`. Or just pass a path: `gtun path/to/config.yaml`.
@@ -64,28 +102,33 @@ More scenarios (raw `gcloud`, an SSH jump box, plugins) live in
 
 ## Keys
 
-| Key             | Action                                |
-| --------------- | ------------------------------------- |
-| `↑` `↓` `j` `k` | move selection                        |
-| `s` / `Enter`   | start or stop the tunnel              |
-| `r`             | restart                               |
-| `e`             | edit local port (restarts if running) |
-| `a` / `x`       | start all / stop all                  |
-| `Tab` `l` `→`   | focus the log panel                   |
-| `q` / `Ctrl-C`  | quit (stops every tunnel first)       |
+| Key             | Action                                                  |
+| --------------- | ------------------------------------------------------- |
+| `↑` `↓` `j` `k` | move selection                                          |
+| `Enter` / `s`   | start or stop the tunnel                                |
+| `S`             | force start: stop the tunnel that holds the port first  |
+| `r`             | restart                                                 |
+| `a` / `x`       | start all (skipping held ports) / stop all              |
+| `→` `l` `Tab`   | into the params                                         |
+| `?`             | all keys                                                |
+| `q` / `Ctrl-C`  | quit (stops every tunnel first)                         |
 
-The mouse works too: click to select, double-click to start or stop, click the
-log to focus it, wheel to scroll. Hold `Shift` (or `Option`/`Alt`, depending on
-your terminal) to select text natively instead.
+In the params, `↑` `↓` move between fields and `Enter` opens one. Change the
+value, then `Enter` applies it and you are back to moving; `Esc` cancels.
+`Ctrl-R` puts the configured value back. `←` or `Esc` returns to the list, `Tab`
+goes on to the log. Changed values are marked with `*`.
+
+The mouse works too: click to select, double-click to start or stop, click a
+param to select it and again to edit it, wheel to move or scroll. Hold `Shift`
+(or `Option`/`Alt`, depending on your terminal) to select text natively instead.
 
 <details>
-<summary><b>Log workspace</b>: scrollback, follow and search inside the log panel</summary>
+<summary><b>Log</b>: scrollback, follow and search</summary>
 
 <br>
 
-`Tab` (or `l` / `→`) moves focus into the log. `Tab` again (or `Esc` / `h` /
-`←`) hands it back to the list. These keys only do anything while the log is
-focused, so list navigation is untouched otherwise.
+`Tab` from the params (or from a tunnel without params) focuses the log; `Esc`,
+`←` or `Tab` hand it back to the list.
 
 | Key                             | Action                                |
 | ------------------------------- | ------------------------------------- |
@@ -93,14 +136,13 @@ focused, so list navigation is untouched otherwise.
 | `PgUp` `PgDn` `Ctrl-U` `Ctrl-D` | scroll a page                         |
 | `g` / `G`                       | jump to top / bottom                  |
 | `f`                             | toggle follow (auto-scroll to newest) |
-| `/`                             | search (regex, case-insensitive)      |
-| `n` / `N`                       | next / previous match                 |
-| `Esc`                           | clear search, or return to the list   |
+| `/`                             | filter the log (case-insensitive)     |
+| `Esc`                           | clear the filter, or return to the list |
 
 Follow stays on while you're sitting at the bottom of the log. Scroll up and it
-pauses; `G` or `f` turns it back on. The header shows `▶ following`, or a yellow
-`⏸ paused` while it's suspended. In search, type to filter live, press `Enter` to
-lock the query, then walk between matches with `n`/`N`.
+pauses; `G` or `f` turns it back on. The panel shows `▶ following`, or a yellow
+`⏸ paused` while it's suspended. In search, type to filter live and press `Enter`
+to keep the filter while you scroll.
 
 </details>
 
@@ -115,14 +157,15 @@ tunnels:
   - name: orders-db
     plugin: cloud-sql-proxy
     instance: acme-prod:europe-west1:orders-db
-    port: 5432   # optional, defaults to 5432
+    port: 5433   # optional, defaults to 5432
 ```
 
-The built-in `cloud-sql-proxy` plugin builds the command from `instance` (set
-`privateIp: true` to add `--private-ip`), marks the tunnel up on the listening
-line, colors errors, trims and dims the log timestamps, and binds `y` (copy a
-psql invocation) and `o` (open a client) while the tunnel is selected. Plugin
-keys show up in the status bar and can't clobber the keys above.
+The built-in `cloud-sql-proxy` plugin declares three params: `instance`,
+`privateIp` (adds `--private-ip`) and `port` (default 5432). It marks the tunnel
+up on the listening line, colors errors, trims and dims the log timestamps, and
+binds `y` (copy a `psql`, or `mysql` on port 3306, invocation) and `o` (open a
+client) while the tunnel is selected. Plugin keys show up in the footer and
+can't clobber the keys above.
 
 `plugin:` is additive. A tunnel with a plain `command:` behaves exactly as it did
 before, and anything you set explicitly (`command:`, `readyPattern:`, `port:`)
@@ -145,8 +188,11 @@ import type { Plugin } from '@smoliji/gtun';
 
 export default {
   name: 'cloud-sql-proxy',                // referenced by `plugin:` in the config
-  command: (ctx) => `cloud-sql-proxy ${ctx.config.instance} --port ${ctx.port}`,
-  defaultPort: 5432,                      // used when the config omits `port`
+  params: {                               // shown and edited in the right panel
+    instance: { label: 'Instance' },
+    port: { type: 'port', label: 'Port', default: 5432 },
+  },
+  command: (ctx) => `cloud-sql-proxy ${ctx.params.instance} --port ${ctx.params.port}`,
   ready: /Listening on/,                  // RegExp, or (line, ctx) => boolean
   onLine: (line, ctx) => { /* color, rewrite, hide, or record a header fact */ },
   actions: [/* key -> action while the tunnel is selected */],

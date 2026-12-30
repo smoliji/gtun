@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import React from 'react';
+import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { render } from 'ink';
@@ -8,7 +9,7 @@ import { loadPlugins } from './plugins/index.js';
 import { TunnelManager } from './tunnel.js';
 import { App } from './ui/App.js';
 import { disableMouseReporting, enableMouseReporting } from './ui/mouse.js';
-import { wipeOnResize } from './ui/screen.js';
+import { wipeOnResize } from './ui/resize.js';
 import { detectTheme } from './ui/theme.js';
 
 const HELP = `gtun — launch, stop and watch GCP tunnels from a YAML config
@@ -21,13 +22,14 @@ Defaults: looks for gtun.config.yaml or gtun.yaml in the current directory,
 then in ~/.config/gtun/ (or $XDG_CONFIG_HOME/gtun/).
 
 Keys:
-  ↑↓ / j k   move        s   start/stop selected
-  e          edit port   r   restart selected
-  a          start all   x   stop all
-  tab / → ←  focus the log / back to the list (scroll, f follow, / search)
-  q / Ctrl-C quit (stops every tunnel first)
+  ↑↓ / j k   move                 enter / s  start or stop
+  S          force start: stop the tunnel that holds the port first
+  r          restart              a / x      start all / stop all
+  → / tab    into the params: ↑↓ field, enter edit, enter apply, ← back
+  tab        on to the log: scroll, f follow, / search
+  ?          all keys             q / Ctrl-C quit (stops every tunnel first)
 
-Mouse: click selects a tunnel / focuses a panel, wheel scrolls the log.
+Mouse: click selects, double-click starts or stops, wheel scrolls.
 `;
 
 function configHomeDir(): string {
@@ -94,7 +96,9 @@ async function main() {
 
   enterAltScreen();
   if (process.stdout.isTTY) wipeOnResize(process.stdout);
-  const { waitUntilExit } = render(<App manager={manager} theme={theme} />, {
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
+  const shown = path.startsWith(homedir()) ? `~${path.slice(homedir().length)}` : path;
+  const { waitUntilExit } = render(<App manager={manager} theme={theme} configPath={shown} version={version} />, {
     exitOnCtrlC: false,
   });
 
