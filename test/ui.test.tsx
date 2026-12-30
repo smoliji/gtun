@@ -298,3 +298,15 @@ test('? opens the help card and esc closes it', async () => {
   unmount();
   mgr.stopAll();
 });
+
+test('c opens the config file and says so', async () => {
+  const opened: string[] = [];
+  const manager = new TunnelManager(validate({ tunnels: [{ name: 'a', command: 'true' }] }).tunnels);
+  const app = render(<App manager={manager} configPath="~/gtun.yaml" configFile="/home/me/gtun.yaml" open={(path) => opened.push(path)} />);
+  await new Promise((r) => setTimeout(r, 50));
+  app.stdin.write('c');
+  await new Promise((r) => setTimeout(r, 50));
+  assert.deepEqual(opened, ['/home/me/gtun.yaml']);
+  assert.match(app.lastFrame() ?? '', /opening ~\/gtun\.yaml/);
+  app.unmount();
+});

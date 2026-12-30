@@ -193,6 +193,7 @@ function Footer({ current: t, view, width, single }: { current: TunnelView; view
       k('r', 'restart', 4),
       k('a', 'start all', 6),
       k('x', 'stop all', 7),
+      k('c', 'config', 8),
       t.params.length ? k('→', 'params', 1) : k(single ? 'l' : 'tab', 'log', 5),
       k('?', 'keys', 0),
       k('q', 'quit', 3),
@@ -617,7 +618,7 @@ function editForm(t: TunnelView, view: View, width: number, rows: number, pal: P
 function helpCard(t: TunnelView, width: number, pal: Palette): React.ReactNode[] {
   const actions: [string, string][] = t.actions.length ? [[t.actions.map((a) => a.key).join('  '), `${t.actions.map((a) => a.label).join(', ')}${t.kind ? ` (${t.kind})` : ''}`]] : [];
   const sections: [string, [string, string][]][] = [
-    ['list', [['enter  s', 'start or stop'], ['S', 'force start: stop whoever holds the port'], ['r', 'restart'], ['a  x', 'start all, stop all'], ['→  l  tab', 'into the params, then on to the log'], ...actions, ['q', 'quit']]],
+    ['list', [['enter  s', 'start or stop'], ['S', 'force start: stop whoever holds the port'], ['r', 'restart'], ['a  x', 'start all, stop all'], ['→  l  tab', 'into the params, then on to the log'], ...actions, ['c', 'open the config file'], ['q', 'quit']]],
     ['log', [['↑↓  j k', 'scroll'], ['PgUp PgDn', 'page'], ['g  G', 'top, bottom'], ['f', 'follow'], ['/', 'filter, enter keeps it, esc clears'], ['esc  h', 'back to the list']]],
     ['params', [['↑↓', 'field'], ['enter', 'edit the field, enter again applies it'], ['type ←→ space', 'change: step, choose, preset, toggle'], ['ctrl-r', 'back to the configured value'], ['esc', 'cancel the edit; again: back to the list'], ['tab', 'on to the log']]],
     ['marks', [['*', 'changed this session, not saved to the config'], ['⇄', 'uses the port you are typing'], ['◐', 'connecting or stopping']]],

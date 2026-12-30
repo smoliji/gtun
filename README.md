@@ -110,6 +110,7 @@ More scenarios (raw `gcloud`, an SSH jump box, plugins) live in
 | `r`             | restart                                                 |
 | `a` / `x`       | start all (skipping held ports) / stop all              |
 | `→` `l` `Tab`   | into the params                                         |
+| `c`             | open the config file in its default app                 |
 | `?`             | all keys                                                |
 | `q` / `Ctrl-C`  | quit (stops every tunnel first)                         |
 

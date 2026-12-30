@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
+import { spawn } from 'node:child_process';
 import { Text, useApp, useInput, useStdin, useWindowSize } from 'ink';
 import { current, ParamError, parseValue, portOf, primaryParam, toSeconds, valuesOf, type Value } from '../params.js';
 import type { Tunnel, TunnelManager } from '../tunnel.js';
@@ -17,7 +18,7 @@ const FALLBACK: Palette = { muted: '#8a8a8a', border: '#8a8a8a', timestamp: '#8a
 // Keys owned by list navigation/control and the log workspace; a plugin action
 // bound to one of these is dropped so it can't shadow core behavior.
 const RESERVED_KEYS = new Set([
-  's', 'S', 'r', 'e', 'a', 'x', 'q', 'j', 'k', 'l', 'h', '?', // list
+  's', 'S', 'r', 'e', 'a', 'x', 'c', 'q', 'j', 'k', 'l', 'h', '?', // list
   'f', 'n', 'N', 'g', 'G', '/', // log
 ]);
 
@@ -25,12 +26,16 @@ interface Props {
   manager: TunnelManager;
   /** Shown in the header, shortened with ~. */
   configPath?: string;
+  /** Absolute config path, opened by `c`. */
+  configFile?: string;
+  /** How `c` opens a file; tests swap it out. */
+  open?: (path: string, onError: (message: string) => void) => void;
   version?: string;
   /** Terminal background theme; picks the gray shades. */
   theme?: Theme | null;
 }
 
-export function App({ manager: engine, configPath = '', version = '', theme = null }: Props) {
+export function App({ manager: engine, configPath = '', configFile, open = openFile, version = '', theme = null }: Props) {
   const palette = theme ? PALETTES[theme] : FALLBACK;
   const { exit } = useApp();
   const { columns, rows } = useWindowSize();
@@ -334,6 +339,10 @@ export function App({ manager: engine, configPath = '', version = '', theme = nu
       return setToast({ text: `started ${started.length}${skipped.length ? `, skipped ${names} (port used)` : ''}`, tone: skipped.length ? 'warn' : 'ok' });
     }
     if (input === 'x') return engine.stopAll();
+    if (input === 'c' && configFile) {
+      open(configFile, (err) => setToast({ text: `could not open the config: ${err}`, tone: 'error' }));
+      return setToast({ text: `opening ${configPath || configFile}; changes apply after a restart of gtun`, tone: 'ok' });
+    }
     if (input === 'l' || key.rightArrow) return enterParams();
     const action = t.actions.find((a) => a.key === input && !RESERVED_KEYS.has(a.key));
     if (action) t.runAction(action);
@@ -356,6 +365,15 @@ export function App({ manager: engine, configPath = '', version = '', theme = nu
   }
   if (quitting) return <Text>stopping tunnels…</Text>;
   return <Screen tunnels={tunnels} view={view} columns={columns} rows={rows} version={version} configPath={configPath} palette={palette} />;
+}
+
+/** Opens a file in the desktop's default app for it, without blocking the TUI. */
+function openFile(path: string, onError: (message: string) => void): void {
+  const opener = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open';
+  const child = spawn(opener, [path], { stdio: 'ignore', detached: true });
+  child.on('error', (err) => onError(err.message));
+  child.on('exit', (code) => code && onError(`${opener} exited with ${code}`));
+  child.unref();
 }
 
 /** The token of `after` that differs from `before`, for highlighting the preview. */

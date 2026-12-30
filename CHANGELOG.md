@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Port clash protection: starting a tunnel on a port another running tunnel
   holds fails right away, `S` stops the holder and starts the new one, and
   start all skips such tunnels.
+- `c` opens the config file in the desktop's default app for it.
 - Help card on `?`, a header with counts per status, uptime and countdowns in
   the list, and a preview of the command a param change would run.
 - Tunnel plugins: a `plugin:` field pulls command, ready detection, per-line log
