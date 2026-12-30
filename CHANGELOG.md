@@ -45,6 +45,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Terminal rendering and resize artifacts: render on the alternate screen, keep a
   line of headroom below the frame, and window the tunnel list so it never
   outgrows the terminal.
+- Resizing the terminal no longer leaves pieces of the old frame above the new
+  one: gtun wipes the screen on resize, redraws from the top, and the panels now
+  fill the full terminal height.
 
 ## [0.1.0] - 2026-06-22
 

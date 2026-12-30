@@ -1,5 +1,5 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react';
-import { Box, Text, useApp, useInput, useStdin, useStdout } from 'ink';
+import { Box, Text, useApp, useInput, useStdin, useWindowSize } from 'ink';
 import type { Action } from '../types.js';
 import type { TunnelManager } from '../tunnel.js';
 import { listWindowStart, TunnelList } from './TunnelList.js';
@@ -25,7 +25,7 @@ const RESERVED_KEYS = new Set([
 
 export function App({ manager, theme = null }: Props) {
   const { exit } = useApp();
-  const { stdout } = useStdout();
+  const { columns, rows } = useWindowSize();
   const [, forceRender] = useReducer((n: number) => n + 1, 0);
 
   const [focus, setFocus] = useState<Focus>('list');
@@ -108,8 +108,11 @@ export function App({ manager, theme = null }: Props) {
   // cascades. Frame height = logRows + 5, so cap logRows at rows - 7. No lower
   // floor: a floor would push the frame past a short terminal and reintroduce
   // the cascade; clamp to 1 so a tiny pane still renders a single row.
-  const logRows = Math.max(1, (stdout?.rows ?? 24) - 7);
-  const listWidth = computeListWidth(tunnels, stdout?.columns ?? 80);
+  // The frame always takes this full height, so every resize changes Ink's
+  // output and it repaints the screen wipeOnResize just cleared.
+  const logRows = Math.max(1, rows - 7);
+  const panelRows = logRows + 4; // border(2) + title(1) + margin(1) + rows
+  const listWidth = computeListWidth(tunnels, columns);
 
   // The search bar borrows one log row while active, keeping the frame height
   // (and the redraw budget) constant.
@@ -326,7 +329,7 @@ export function App({ manager, theme = null }: Props) {
 
   return (
     <Box flexDirection="column">
-      <Box>
+      <Box height={panelRows}>
         <TunnelList
           tunnels={tunnels}
           selected={selected}

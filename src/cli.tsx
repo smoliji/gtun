@@ -8,6 +8,7 @@ import { loadPlugins } from './plugins/index.js';
 import { TunnelManager } from './tunnel.js';
 import { App } from './ui/App.js';
 import { disableMouseReporting, enableMouseReporting } from './ui/mouse.js';
+import { wipeOnResize } from './ui/screen.js';
 import { detectTheme } from './ui/theme.js';
 
 const HELP = `gtun — launch, stop and watch GCP tunnels from a YAML config
@@ -92,6 +93,7 @@ async function main() {
   const theme = await detectTheme();
 
   enterAltScreen();
+  if (process.stdout.isTTY) wipeOnResize(process.stdout);
   const { waitUntilExit } = render(<App manager={manager} theme={theme} />, {
     exitOnCtrlC: false,
   });
