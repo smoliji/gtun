@@ -1,0 +1,797 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="406" viewBox="0 0 876 406" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="14" xml:space="preserve">
+<rect x="0.5" y="0.5" width="875" height="405" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M0.5 36 V10.5 a10 10 0 0 1 10 -10 H865.5 a10 10 0 0 1 10 10 V36 Z" fill="#161b22"/>
+<line x1="0.5" y1="36" x2="875.5" y2="36" stroke="#30363d"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="18" r="6" fill="#febc2e"/>
+<circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text x="438" y="22.5" text-anchor="middle" font-size="13" fill="#8b949e">gtun</text>
+<style>@keyframes f1{0%{opacity:0}13.64%{opacity:0}13.65%{opacity:1}22.73%{opacity:1}22.74%{opacity:0}100%{opacity:0}}
+.f1{opacity:0;animation:f1 17.6s linear infinite;animation-delay:0s;}
+@keyframes f2{0%{opacity:0}22.73%{opacity:0}22.74%{opacity:1}31.82%{opacity:1}31.83%{opacity:0}100%{opacity:0}}
+.f2{opacity:0;animation:f2 17.6s linear infinite;animation-delay:0s;}
+@keyframes f3{0%{opacity:0}31.82%{opacity:0}31.83%{opacity:1}40.91%{opacity:1}40.92%{opacity:0}100%{opacity:0}}
+.f3{opacity:0;animation:f3 17.6s linear infinite;animation-delay:0s;}
+@keyframes f4{0%{opacity:0}40.91%{opacity:0}40.92%{opacity:1}53.41%{opacity:1}53.42%{opacity:0}100%{opacity:0}}
+.f4{opacity:0;animation:f4 17.6s linear infinite;animation-delay:0s;}
+@keyframes f5{0%{opacity:0}53.41%{opacity:0}53.42%{opacity:1}68.18%{opacity:1}68.19%{opacity:0}100%{opacity:0}}
+.f5{opacity:0;animation:f5 17.6s linear infinite;animation-delay:0s;}
+@keyframes f6{0%{opacity:0}68.18%{opacity:0}68.19%{opacity:1}82.95%{opacity:1}82.96%{opacity:0}100%{opacity:0}}
+.f6{opacity:0;animation:f6 17.6s linear infinite;animation-delay:0s;}
+@keyframes f7{0%{opacity:0}82.95%{opacity:0}82.96%{opacity:1}92.05%{opacity:1}92.06%{opacity:0}100%{opacity:0}}
+.f7{opacity:0;animation:f7 17.6s linear infinite;animation-delay:0s;}
+@keyframes f8{0%{opacity:0}92.05%{opacity:0}92.06%{opacity:1}100%{opacity:1}}
+.f8{opacity:0;animation:f8 17.6s linear infinite;animation-delay:0s;}
+@media (prefers-reduced-motion: reduce){g[class^=f]{animation:none!important;opacity:0!important}}</style>
+<g><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#6e7681"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="268.8" fill="#e6edf3" font-weight="bold">Log — orders-db · 127.0.0.1:5432</tspan><tspan x="748.8" textLength="92.4" fill="#6e7681">▶ following</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="51.6" y="108" width="76.1" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#6e7681"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#0d1117" font-weight="bold">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="21.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#6e7681"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="420" fill="#3fb950">[shop:eu-west1:orders] Listening on 127.0.0.1:5432</tspan></text>
+<rect x="21.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#6e7681"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">The proxy has started successfully and is ready for new …</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#6e7681"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#6e7681"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:47 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#6e7681"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:52 </tspan><tspan x="362.4" textLength="428.4" fill="#e6edf3">[shop:eu-west1:orders] client closed the connection</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#6e7681"/>
+<text y="230.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:02:11 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#6e7681"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="823.2" fill="#6e7681">↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit · y copy…</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↓</text><text x="180.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Tab</text><text x="370.4" y="387.5" font-size="13" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#8b949e">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+<g class="f1"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#6e7681"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="336" fill="#e6edf3" font-weight="bold">Log — orders-db-replica · 127.0.0.1:5433</tspan><tspan x="748.8" textLength="92.4" fill="#6e7681">▶ following</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#6e7681"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#e6edf3">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="51.6" y="126" width="143.3" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#6e7681"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#0d1117" font-weight="bold">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="445.2" fill="#3fb950">[shop:eu-west1:orders-ro] Listening on 127.0.0.1:5433</tspan></text>
+<rect x="21.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#6e7681"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">The proxy has started successfully and is ready for new …</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#6e7681"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders-ro] Accepted connection from 127.0…</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#6e7681"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#6e7681"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#6e7681"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="823.2" fill="#6e7681">↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit · y copy…</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#3fb950"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#0d1117">↓</text><text x="180.8" y="387.5" font-size="13" font-weight="bold" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Tab</text><text x="370.4" y="387.5" font-size="13" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#8b949e">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+<g class="f2"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#6e7681"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="151.2" fill="#e6edf3" font-weight="bold">Log — analytics-pg</tspan><tspan x="748.8" textLength="92.4" fill="#6e7681">▶ following</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#6e7681"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#e6edf3">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:04:30 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="21.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#6e7681"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan></text>
+<rect x="51.6" y="144" width="101.3" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#6e7681"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#0d1117" font-weight="bold">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#6e7681"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#6e7681"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#6e7681"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#6e7681"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="823.2" fill="#6e7681">↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit · y copy…</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#3fb950"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#0d1117">↓</text><text x="180.8" y="387.5" font-size="13" font-weight="bold" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Tab</text><text x="370.4" y="387.5" font-size="13" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#8b949e">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+<g class="f3"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#6e7681"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="268.8" fill="#e6edf3" font-weight="bold">Log — orders-db · 127.0.0.1:5432</tspan><tspan x="748.8" textLength="92.4" fill="#6e7681">▶ following</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="51.6" y="108" width="76.1" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#6e7681"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#0d1117" font-weight="bold">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="21.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#6e7681"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="420" fill="#3fb950">[shop:eu-west1:orders] Listening on 127.0.0.1:5432</tspan></text>
+<rect x="21.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#6e7681"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">The proxy has started successfully and is ready for new …</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#6e7681"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#6e7681"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:47 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#6e7681"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:52 </tspan><tspan x="362.4" textLength="428.4" fill="#e6edf3">[shop:eu-west1:orders] client closed the connection</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#6e7681"/>
+<text y="230.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:02:11 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#6e7681"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="823.2" fill="#6e7681">↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit · y copy…</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↓</text><text x="180.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#3fb950"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#0d1117">↑</text><text x="267.8" y="387.5" font-size="13" font-weight="bold" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Tab</text><text x="370.4" y="387.5" font-size="13" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#8b949e">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+<g class="f4"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="268.8" fill="#e6edf3" font-weight="bold">Log — orders-db · 127.0.0.1:5432</tspan><tspan x="748.8" textLength="92.4" fill="#6e7681">▶ following</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="51.6" y="108" width="76.1" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#0d1117" font-weight="bold">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="21.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="420" fill="#3fb950">[shop:eu-west1:orders] Listening on 127.0.0.1:5432</tspan></text>
+<rect x="21.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">The proxy has started successfully and is ready for new …</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:47 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:52 </tspan><tspan x="362.4" textLength="428.4" fill="#e6edf3">[shop:eu-west1:orders] client closed the connection</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<text y="230.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:02:11 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="798" fill="#6e7681">jk/↑↓ scroll · PgUp/PgDn page · g/G top/bottom · f follow · / search · n/N match · h/←/esc list</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↓</text><text x="180.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#3fb950"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#0d1117">Tab</text><text x="370.4" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+<g class="f5"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="268.8" fill="#e6edf3" font-weight="bold">Log — orders-db · 127.0.0.1:5432</tspan><tspan x="748.8" textLength="92.4" fill="#6e7681">▶ following</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<text y="104.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="67.2" fill="#39c5cf">/accept_</tspan></text>
+<rect x="51.6" y="108" width="76.1" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#0d1117" font-weight="bold">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan></text>
+<rect x="555.6" y="126" width="50.9" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="193.2" fill="#e6edf3">[shop:eu-west1:orders] </tspan><tspan x="555.6" textLength="50.4" fill="#0d1117">Accept</tspan><tspan x="606" textLength="235.2" fill="#e6edf3">ed connection from 127.0.0.…</tspan></text>
+<rect x="555.6" y="144" width="50.9" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:47 </tspan><tspan x="362.4" textLength="193.2" fill="#e6edf3">[shop:eu-west1:orders] </tspan><tspan x="555.6" textLength="50.4" fill="#0d1117">Accept</tspan><tspan x="606" textLength="235.2" fill="#e6edf3">ed connection from 127.0.0.…</tspan></text>
+<rect x="555.6" y="162" width="50.9" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:02:11 </tspan><tspan x="362.4" textLength="193.2" fill="#e6edf3">[shop:eu-west1:orders] </tspan><tspan x="555.6" textLength="50.4" fill="#0d1117">Accept</tspan><tspan x="606" textLength="235.2" fill="#e6edf3">ed connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="327.6" fill="#6e7681">type to filter · enter lock · esc clear</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↓</text><text x="180.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Tab</text><text x="370.4" y="387.5" font-size="13" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#8b949e">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#3fb950"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#0d1117">/</text><text x="449.6" y="387.5" font-size="13" font-weight="bold" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+<g class="f6"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="268.8" fill="#e6edf3" font-weight="bold">Log — orders-db · 127.0.0.1:5432</tspan><tspan x="774" textLength="67.2" fill="#d29922">⏸ paused</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<text y="104.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="58.8" fill="#39c5cf">/accept</tspan><tspan x="362.4" textLength="42" fill="#39c5cf">(1/3)</tspan></text>
+<rect x="51.6" y="108" width="76.1" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#0d1117" font-weight="bold">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan></text>
+<rect x="21.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="21.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="420" fill="#3fb950">[shop:eu-west1:orders] Listening on 127.0.0.1:5432</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">The proxy has started successfully and is ready for new …</tspan></text>
+<rect x="555.6" y="180" width="50.9" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="193.2" fill="#e6edf3">[shop:eu-west1:orders] </tspan><tspan x="555.6" textLength="50.4" fill="#0d1117">Accept</tspan><tspan x="606" textLength="235.2" fill="#e6edf3">ed connection from 127.0.0.…</tspan></text>
+<rect x="555.6" y="198" width="50.9" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:47 </tspan><tspan x="362.4" textLength="193.2" fill="#e6edf3">[shop:eu-west1:orders] </tspan><tspan x="555.6" textLength="50.4" fill="#0d1117">Accept</tspan><tspan x="606" textLength="235.2" fill="#e6edf3">ed connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<text y="230.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:52 </tspan><tspan x="362.4" textLength="428.4" fill="#e6edf3">[shop:eu-west1:orders] client closed the connection</tspan></text>
+<rect x="555.6" y="234" width="50.9" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<text y="248.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:02:11 </tspan><tspan x="362.4" textLength="193.2" fill="#e6edf3">[shop:eu-west1:orders] </tspan><tspan x="555.6" textLength="50.4" fill="#0d1117">Accept</tspan><tspan x="606" textLength="235.2" fill="#e6edf3">ed connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="798" fill="#6e7681">jk/↑↓ scroll · PgUp/PgDn page · g/G top/bottom · f follow · / search · n/N match · h/←/esc list</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↓</text><text x="180.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Tab</text><text x="370.4" y="387.5" font-size="13" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#8b949e">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#3fb950"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#0d1117">Enter</text><text x="583.4" y="387.5" font-size="13" font-weight="bold" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+<g class="f7"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="268.8" fill="#e6edf3" font-weight="bold">Log — orders-db · 127.0.0.1:5432</tspan><tspan x="774" textLength="67.2" fill="#d29922">⏸ paused</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="51.6" y="108" width="76.1" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#0d1117" font-weight="bold">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="21.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="420" fill="#3fb950">[shop:eu-west1:orders] Listening on 127.0.0.1:5432</tspan></text>
+<rect x="21.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">The proxy has started successfully and is ready for new …</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:47 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:52 </tspan><tspan x="362.4" textLength="428.4" fill="#e6edf3">[shop:eu-west1:orders] client closed the connection</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<text y="230.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:02:11 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#6e7681"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#39c5cf"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="798" fill="#6e7681">jk/↑↓ scroll · PgUp/PgDn page · g/G top/bottom · f follow · / search · n/N match · h/←/esc list</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↓</text><text x="180.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Tab</text><text x="370.4" y="387.5" font-size="13" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#8b949e">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#3fb950"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#0d1117">Esc</text><text x="686" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">clear</text>
+</g>
+<g class="f8"><rect x="1" y="37" width="874" height="323" fill="#0d1117"/>
+<rect x="22.2" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="62.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="62.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="63" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="62.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="62.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="63" width="1" height="9" fill="#6e7681"/>
+<rect x="21.7" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="72" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="72" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="72" width="1" height="18" fill="#6e7681"/>
+<text y="86.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="58.8" fill="#e6edf3" font-weight="bold">Tunnels</tspan><tspan x="286.8" textLength="268.8" fill="#e6edf3" font-weight="bold">Log — orders-db · 127.0.0.1:5432</tspan><tspan x="774" textLength="67.2" fill="#d29922">⏸ paused</tspan></text>
+<rect x="21.7" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="90" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="90" width="1" height="18" fill="#6e7681"/>
+<rect x="51.6" y="108" width="76.1" height="18" fill="#e6edf3"/>
+<rect x="21.7" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="108" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="108" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="108" width="1" height="18" fill="#6e7681"/>
+<text y="122.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="75.6" fill="#0d1117" font-weight="bold">orders-db</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5432</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="403.2" fill="#e6edf3">Authorizing with Application Default Credentials</tspan></text>
+<rect x="21.7" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="126" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="126" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="126" width="1" height="18" fill="#6e7681"/>
+<text y="140.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">● </tspan><tspan x="51.6" textLength="142.8" fill="#e6edf3">orders-db-replica</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5433</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="420" fill="#3fb950">[shop:eu-west1:orders] Listening on 127.0.0.1:5432</tspan></text>
+<rect x="21.7" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="144" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="144" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="144" width="1" height="18" fill="#6e7681"/>
+<text y="158.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#d29922">◐ </tspan><tspan x="51.6" textLength="100.8" fill="#e6edf3">analytics-pg</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5434</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">08:59:58 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">The proxy has started successfully and is ready for new …</tspan></text>
+<rect x="21.7" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="162" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="162" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="162" width="1" height="18" fill="#6e7681"/>
+<text y="176.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#6e7681">○ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">cache-redis</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:6379</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:14:03 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="180" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="180" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="180" width="1" height="18" fill="#6e7681"/>
+<text y="194.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#3fb950">✓ </tspan><tspan x="51.6" textLength="92.4" fill="#e6edf3">migrate-job</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:5000</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:47 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="198" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="198" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="198" width="1" height="18" fill="#6e7681"/>
+<text y="212.04" lengthAdjust="spacingAndGlyphs"><tspan x="34.8" textLength="16.8" fill="#ff7b72">✗ </tspan><tspan x="51.6" textLength="84" fill="#e6edf3">legacy-api</tspan><tspan x="211.2" textLength="42" fill="#6e7681">:8080</tspan><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">09:31:52 </tspan><tspan x="362.4" textLength="428.4" fill="#e6edf3">[shop:eu-west1:orders] client closed the connection</tspan></text>
+<rect x="21.7" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="216" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="216" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="216" width="1" height="18" fill="#6e7681"/>
+<text y="230.04" lengthAdjust="spacingAndGlyphs"><tspan x="286.8" textLength="75.6" fill="#8a8a8a" opacity="0.6">10:02:11 </tspan><tspan x="362.4" textLength="478.8" fill="#e6edf3">[shop:eu-west1:orders] Accepted connection from 127.0.0.…</tspan></text>
+<rect x="21.7" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="234" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="234" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="252" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="252" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="270" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="270" width="1" height="18" fill="#6e7681"/>
+<rect x="21.7" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="265.3" y="288" width="1" height="18" fill="#39c5cf"/>
+<rect x="273.7" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="853.3" y="288" width="1" height="18" fill="#6e7681"/>
+<rect x="22.2" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="21.7" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="26.4" y="314.5" width="235.2" height="1" fill="#39c5cf"/>
+<rect x="261.6" y="314.5" width="4.2" height="1" fill="#39c5cf"/>
+<rect x="265.3" y="306" width="1" height="9" fill="#39c5cf"/>
+<rect x="274.2" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="273.7" y="306" width="1" height="9" fill="#6e7681"/>
+<rect x="278.4" y="314.5" width="571.2" height="1" fill="#6e7681"/>
+<rect x="849.6" y="314.5" width="4.2" height="1" fill="#6e7681"/>
+<rect x="853.3" y="306" width="1" height="9" fill="#6e7681"/>
+<text y="338.04" lengthAdjust="spacingAndGlyphs"><tspan x="26.4" textLength="823.2" fill="#6e7681">↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit · y copy…</tspan></text>
+<path d="M0.5 360 H875.5 V395.5 a10 10 0 0 1 -10 10 H10.5 a10 10 0 0 1 -10 -10 Z" fill="#161b22"/><line x1="0.5" y1="360" x2="875.5" y2="360" stroke="#30363d"/><rect x="151" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="151" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="158" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↓</text><text x="180.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="238" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="238" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="245" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">↑</text><text x="267.8" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">move</text><rect x="325" y="373" width="37.4" height="24" rx="4" fill="#3fb950"/><rect x="325" y="371" width="37.4" height="24" rx="4" fill="#3fb950" stroke="#3fb950"/><text x="332" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#0d1117">Tab</text><text x="370.4" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">log</text><rect x="419.8" y="373" width="21.8" height="24" rx="4" fill="#30363d"/><rect x="419.8" y="371" width="21.8" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="426.8" y="387.5" font-size="13" font-weight="bold" textLength="7.8" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">/</text><text x="449.6" y="387.5" font-size="13" textLength="46.8" lengthAdjust="spacingAndGlyphs" fill="#8b949e">search</text><rect x="522.4" y="373" width="53" height="24" rx="4" fill="#30363d"/><rect x="522.4" y="371" width="53" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="529.4" y="387.5" font-size="13" font-weight="bold" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Enter</text><text x="583.4" y="387.5" font-size="13" textLength="31.2" lengthAdjust="spacingAndGlyphs" fill="#8b949e">lock</text><rect x="640.6" y="373" width="37.4" height="24" rx="4" fill="#30363d"/><rect x="640.6" y="371" width="37.4" height="24" rx="4" fill="#0d1117" stroke="#30363d"/><text x="647.6" y="387.5" font-size="13" font-weight="bold" textLength="23.4" lengthAdjust="spacingAndGlyphs" fill="#e6edf3">Esc</text><text x="686" y="387.5" font-size="13" textLength="39" lengthAdjust="spacingAndGlyphs" fill="#8b949e">clear</text>
+</g>
+</svg>

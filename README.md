@@ -1,56 +1,44 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
+    <img src="assets/wordmark-light.svg" alt="gtun" width="156">
+  </picture>
+</p>
 
-# gtun
+<p align="center">
+  Every tunnel you need today, in one terminal window.<br>
+  Start, stop and watch <code>gcloud</code> IAP, <code>cloud-sql-proxy</code>, SSH forwards or any shell command from one YAML file.
+</p>
 
-**Every tunnel in one place, one keystroke away.**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/demo-light.svg">
+    <img alt="gtun with six tunnels: two databases up, one connecting, a redis forward off, a finished migration job and a failed IAP tunnel. The selection moves down the list and back, Tab focuses the log of orders-db, / searches it for accept, Enter locks the search on the first match, Esc clears it and Tab returns to the list. The bar under the window lights each key as it is pressed." src="assets/demo-light.svg" width="876">
+  </picture>
+  <br>
+  <sub>Made-up tunnels, rendered by <a href="assets/demo/make.sh">assets/demo/make.sh</a> · <a href="https://smoliji.github.io/gtun/">interactive demo</a></sub>
+</p>
 
-A two-panel terminal UI for the tunnels you juggle every day: `gcloud` IAP,
-`cloud-sql-proxy`, SSH forwards, whatever you can run from a shell. Start them,
-stop them, watch their logs. Quit gtun and every tunnel goes down with it.
+Each tunnel is a shell command with `${port}` in it, so gtun needs no wrapper
+and nothing extra installed. Every tunnel runs in its own process group, and
+quitting gtun takes all of them down with their children. Plugins add ready
+detection, log coloring and keys for the tools you run every day;
+`cloud-sql-proxy` ships built in.
 
-</div>
+`○` off · `◐` connecting · `●` up · `✓` done · `✗` error
 
-```
-╭───────────────────────╮╭────────────────────────────────────────────────────────────╮
-│ Tunnels               ││ Log — orders-db                                ▶ following │
-│                       ││                                                            │
-│ ● orders-db     :5432 ││ $ cloud-sql-proxy acme-prod:eu-west1:orders-db --port 5432 │
-│ ◐ analytics-pg  :5433 ││ Listening on 127.0.0.1:5432                                │
-│ ○ cache-redis   :6379 ││ ready for new connections                                  │
-│ ✓ migrate-job   :5000 ││                                                            │
-│ ✗ legacy-api    :8080 ││                                                            │
-╰───────────────────────╯╰────────────────────────────────────────────────────────────╯
- ↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit
-```
+## Try it
 
-<div align="center"><sub>
-
-`○ off` · `◐ connecting` · `● up` · `✓ done` · `✗ error`
-
-</sub></div>
-
-<div align="center">
-
-**[▶ Try the interactive demo](https://smoliji.github.io/gtun/)**
-
-</div>
-
-- **One screen.** Every tunnel's status and its log, side by side.
-- **Just a command.** A tunnel is a shell line with `${port}` in it. No wrapper process, nothing extra to install.
-- **Clean shutdown.** Each tunnel runs in its own process group, so quitting takes the whole tree down with it.
-- **Plugins** for the tools you run constantly. `cloud-sql-proxy` ships built in.
-
-## Quick start
-
-You don't need any cloud access to try it. The bundled demo runs a few local
-processes so you can poke at the UI right away:
+You need Node 22 or newer and pnpm. No cloud access is needed: the bundled
+example runs a few local processes.
 
 ```sh
 git clone https://github.com/smoliji/gtun && cd gtun
 pnpm install && pnpm dev examples/simple/gtun.config.yaml
 ```
 
-Move with `↑↓`, press `s` to start a tunnel, `Tab` to drop into its log.
+Move with <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>s</kbd> to start a tunnel and <kbd>Tab</kbd> to read its log.
 
 ## Configure
 
@@ -197,6 +185,6 @@ From source: `pnpm install && pnpm build && pnpm link --global`.
 
 <div align="center"><sub>
 
-Requires Node ≥ 22 · [Changelog](CHANGELOG.md)
+Tested on Node 22, 24 and 26 · [Changelog](CHANGELOG.md)
 
 </sub></div>

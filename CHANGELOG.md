@@ -33,8 +33,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Changed
 
-- Reworked the README: a rendered two-panel hero, compact key reference, and a
-  link to the demo page.
+- Reworked the README: a wordmark and an animated demo rendered from gtun's own
+  UI (`assets/demo/make.sh`, checked in CI), a compact key reference, and a link
+  to the demo page.
 - Reorganized `examples/` into one config per scenario (`gcloud`, `gcloud-raw`,
   `gcloud-ssh`, `plugin`, `simple`), with a minimal self-contained plugin under
   `examples/plugin/`.

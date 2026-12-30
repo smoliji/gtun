@@ -14,3 +14,5 @@ Stay compatible with every Node line that is currently LTS (active or maintenanc
 When the local pnpm is older than `packageManager`, run the pinned one with `npx pnpm@<version>` until you update the global install.
 
 Before committing, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm audit` must pass.
+
+An upgrade that changes how gtun renders makes CI's `assets/demo/make.sh --check` fail: run `assets/demo/make.sh` and commit the re-rendered README images with it.
