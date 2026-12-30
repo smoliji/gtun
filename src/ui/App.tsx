@@ -259,9 +259,6 @@ export function App({ manager, theme = null }: Props) {
 
   useInput((input, key) => {
     if (quitting) return;
-    // SGR mouse reports and late OSC replies arrive on stdin too; they must
-    // not leak into key handling (or search input).
-    if (input.includes('[<') || input.includes(']11;')) return;
 
     if (editing) {
       if (key.escape) {
