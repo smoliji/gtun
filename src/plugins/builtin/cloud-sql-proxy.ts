@@ -52,7 +52,10 @@ const plugin: Plugin = {
 
 /** The proxy does not know the engine; 3306 is the MySQL convention, anything else is Postgres. */
 const mysql = (ctx: TunnelContext) => ctx.port === 3306;
-const user = (ctx: TunnelContext) => (ctx.params.user === undefined ? undefined : String(ctx.params.user));
+const user = (ctx: TunnelContext) => {
+  const u = ctx.params.user ?? ctx.config.user;
+  return u === undefined ? undefined : String(u);
+};
 
 function client(ctx: TunnelContext): string {
   const u = user(ctx);

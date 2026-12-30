@@ -104,7 +104,7 @@ async function main() {
 
   // Last-resort cleanup if the process is terminated outside the TUI.
   const hardStop = () => {
-    manager.stopAll();
+    manager.shutdown();
     leaveAltScreen();
     process.exit(0);
   };
@@ -112,7 +112,7 @@ async function main() {
   process.on('SIGHUP', hardStop);
 
   waitUntilExit().then(() => {
-    manager.stopAll();
+    manager.shutdown();
     leaveAltScreen();
     process.exit(0);
   });

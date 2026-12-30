@@ -46,6 +46,8 @@ export class Tunnel {
   refused?: string;
   /** True between an intentional stop() and the process actually exiting. */
   stopping = false;
+  /** Set on quit: no start, including a queued restart or force, spawns anything. */
+  closed = false;
   readonly log: StoredLine[] = [];
   /** Facts recorded by the plugin's onLine annotations; shown in the header. */
   readonly facts: Record<string, string> = {};
@@ -146,7 +148,7 @@ export class Tunnel {
   }
 
   start(): void {
-    if (this.status === 'connecting' || this.status === 'up') return;
+    if (this.closed || this.status === 'connecting' || this.status === 'up') return;
 
     let resolved: ResolvedCommand;
     try {
@@ -499,9 +501,14 @@ export class TunnelManager extends EventEmitter {
     return { started, skipped };
   }
 
-  /** Stop everything. Used on quit. */
   stopAll(): void {
     for (const t of this.tunnels) t.stop();
+  }
+
+  /** Stop everything for good: a restart or force still waiting on an exit starts nothing. */
+  shutdown(): void {
+    for (const t of this.tunnels) t.closed = true;
+    this.stopAll();
   }
 
   /** True once no tunnel still holds a running process. */

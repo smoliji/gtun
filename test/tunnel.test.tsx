@@ -244,6 +244,31 @@ test('force stops the holder first and starts the tunnel once the holder has exi
   await stopAll(mgr);
 });
 
+test('shutdown during a force leaves nothing running once the holder exits', async () => {
+  const mgr = managerOf([fakeEntry('a'), fakeEntry('b')]);
+  const [a, b] = mgr.tunnels;
+  mgr.start('a');
+  await waitFor(() => a!.status === 'up');
+  mgr.force('b');
+  mgr.shutdown();
+  await waitFor(() => a!.status === 'off');
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(b!.running, false);
+  assert.ok(mgr.allStopped());
+});
+
+test('shutdown during a restart does not start the tunnel again', async () => {
+  const mgr = managerOf([fakeEntry('a')]);
+  const a = mgr.tunnels[0]!;
+  mgr.start('a');
+  await waitFor(() => a.status === 'up');
+  mgr.restart('a');
+  mgr.shutdown();
+  await waitFor(() => a.status === 'off');
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(a.status, 'off');
+});
+
 test('force without a holder just starts', async () => {
   const mgr = managerOf([fakeEntry('a')]);
   assert.equal(mgr.force('a'), undefined);

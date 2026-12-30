@@ -148,6 +148,9 @@ function resolveParams(tunnel: string, entry: Record<string, unknown>, plugin?: 
     const type = (own.type ?? base.type ?? (name === 'port' ? 'port' : 'string')) as ParamType;
     if (!PARAM_TYPES.includes(type)) throw new ConfigError(`${where} has unknown type "${type}". Use one of: ${PARAM_TYPES.join(', ')}.`);
     const spec = { ...base, ...own, type };
+    for (const list of ['options', 'presets'] as const) {
+      if (spec[list] !== undefined && !Array.isArray(spec[list])) throw new ConfigError(`${where}: \`${list}\` must be a list.`);
+    }
     if (type === 'choice' && !spec.options?.length) throw new ConfigError(`${where} is a choice without \`options\`.`);
     const configured = entry[name] ?? own.default ?? base.default ?? (type === 'boolean' ? false : undefined);
     if (configured === undefined) throw new ConfigError(`${where} has no value. Set \`${name}:\` or a default.`);

@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { Text, useApp, useInput, useStdin, useWindowSize } from 'ink';
-import { current, ParamError, parseValue, primaryParam, toSeconds, valuesOf, type Value } from '../params.js';
+import { current, ParamError, parseValue, portOf, primaryParam, toSeconds, valuesOf, type Value } from '../params.js';
 import type { Tunnel, TunnelManager } from '../tunnel.js';
 import { parseMouseEvents, type MouseEvent } from './mouse.js';
 import { Screen, hit, inspectorLogRows, paramAt, visibleLog } from './Screen.js';
@@ -170,11 +170,13 @@ export function App({ manager: engine, configPath = '', version = '', theme = nu
     if (key.return) {
       const values = commit();
       if (!values) return;
-      const { holder } = engine.apply(t.name, values);
-      if (holder) {
-        setToast({ ...refused(holder, Number(values.port)), text: `not applied: :${values.port} is used by ${holder.name}` });
+      const { holder, changed } = engine.apply(t.name, values);
+      const port = portOf(t.params, values);
+      if (holder && !changed && active(t)) {
+        setToast({ ...refused(holder, port), text: `not applied: :${port} is used by ${holder.name}` });
         return;
       }
+      if (holder) setToast({ text: `saved, but :${port} is used by ${holder.name}: starting will need S`, tone: 'warn' });
       return browse(p.name);
     }
     const buf = edit!.selected ? '' : String(edit!.buffer);
@@ -294,7 +296,7 @@ export function App({ manager: engine, configPath = '', version = '', theme = nu
       return;
     }
     if (input === 'q' || (key.ctrl && input === 'c')) {
-      engine.stopAll();
+      engine.shutdown();
       return setQuitting(true);
     }
     if (input === '?') return setHelp(true);
