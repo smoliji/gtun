@@ -26,12 +26,7 @@
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@10.33.0",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  },
+  "packageManager": "pnpm@12.31.0",
   "dependencies": {
     "ink": "^8.0.0",
     "react": "^19.3.1",
