@@ -38,7 +38,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Reorganized `examples/` into one config per scenario (`gcloud`, `gcloud-raw`,
   `gcloud-ssh`, `plugin`, `simple`), with a minimal self-contained plugin under
   `examples/plugin/`.
-- Node 26 in CI; bump ink, React, TypeScript and types to latest.
+- Supported on every current Node.js LTS line: 22, 24 and 26. Built with Ink 8
+  and TypeScript 7.
 
 ### Fixed
 
