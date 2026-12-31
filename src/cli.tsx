@@ -99,7 +99,7 @@ async function main() {
   if (process.stdout.isTTY) wipeOnResize(process.stdout);
   const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
   const shown = path.startsWith(homedir()) ? `~${path.slice(homedir().length)}` : path;
-  const { waitUntilExit } = render(<App manager={manager} theme={theme} configPath={shown} configFile={path} version={version} />, {
+  const { waitUntilExit } = render(<App manager={manager} theme={theme} configPath={shown} configFile={path} version={version} pluginErrors={registry.errors} />, {
     exitOnCtrlC: false,
   });
 

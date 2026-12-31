@@ -310,3 +310,12 @@ test('c opens the config file and says so', async () => {
   assert.match(app.lastFrame() ?? '', /opening ~\/gtun\.yaml/);
   app.unmount();
 });
+
+test('plugins that failed to load show as an error toast on start', async () => {
+  const mgr = manager([{ name: 'alpha', command: 'sleep 99' }]);
+  const { lastFrame, unmount } = render(<App manager={mgr} pluginErrors={[{ source: 'kube.mjs', message: 'kaboom' }]} />);
+  await tick();
+  assert.match(strip(lastFrame() ?? ''), /plugin kube\.mjs not loaded: kaboom/);
+  unmount();
+  mgr.shutdown();
+});

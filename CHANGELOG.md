@@ -62,6 +62,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Fixed
 
+- A plugin file that fails to load shows as an error toast on start and in the
+  "unknown plugin" error, instead of being skipped silently.
+- `import type { Plugin } from '@smoliji/gtun'` resolves: the package now ships
+  type declarations.
 - Terminal rendering and resize artifacts: render on the alternate screen, keep a
   line of headroom below the frame, and window the tunnel list so it never
   outgrows the terminal.

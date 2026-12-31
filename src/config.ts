@@ -96,7 +96,8 @@ function validateTunnel(
   const pluginName = typeof c.plugin === 'string' ? c.plugin : undefined;
   const plugin = pluginName ? (registry?.get(pluginName) ?? builtinPlugin(pluginName)) : undefined;
   if (pluginName && !plugin) {
-    throw new ConfigError(`Tunnel "${name}" uses unknown plugin: ${pluginName}.`);
+    const failed = registry?.errors.map((e) => ` ${e.source}: ${e.message}`).join(';') ?? '';
+    throw new ConfigError(`Tunnel "${name}" uses unknown plugin: ${pluginName}.${failed && ` Failed to load:${failed}.`}`);
   }
 
   const hasCommand = typeof c.command === 'string' && c.command.trim().length > 0;

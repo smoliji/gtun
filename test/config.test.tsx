@@ -319,3 +319,11 @@ test('tunnels are ordered by the first appearance of their group, config order i
     ['dev:a', 'dev:d', 'default:b', 'default:e', 'prod:c'],
   );
 });
+
+test('an unknown plugin error names the plugin files that failed to load', () => {
+  const registry = { ...registryOf(), errors: [{ source: 'kube.mjs', message: 'kaboom' }] };
+  assert.throws(
+    () => validate({ tunnels: [{ name: 'web', plugin: 'port-forward' }] }, registry),
+    (err: Error) => err instanceof ConfigError && /unknown plugin: port-forward/.test(err.message) && /kube\.mjs: kaboom/.test(err.message),
+  );
+});

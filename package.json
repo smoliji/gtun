@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "description": "A TUI to run and watch tunnels (and others) from a YAML config.",
   "type": "module",
+  "types": "dist/index.d.ts",
   "bin": {
     "gtun": "dist/cli.js"
   },

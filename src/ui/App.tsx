@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { spawn } from 'node:child_process';
 import { Text, useApp, useInput, useStdin, useWindowSize } from 'ink';
 import { current, ParamError, parseValue, portOf, primaryParam, toSeconds, valuesOf, type Value } from '../params.js';
+import type { PluginLoadError } from '../plugins/index.js';
 import type { Tunnel, TunnelManager } from '../tunnel.js';
 import { parseMouseEvents, type MouseEvent } from './mouse.js';
 import { Screen, hit, inspectorLogRows, paramAt, visibleLog } from './Screen.js';
@@ -33,9 +34,10 @@ interface Props {
   version?: string;
   /** Terminal background theme; picks the gray shades. */
   theme?: Theme | null;
+  pluginErrors?: PluginLoadError[];
 }
 
-export function App({ manager: engine, configPath = '', configFile, open = openFile, version = '', theme = null }: Props) {
+export function App({ manager: engine, configPath = '', configFile, open = openFile, version = '', theme = null, pluginErrors = [] }: Props) {
   const palette = theme ? PALETTES[theme] : FALLBACK;
   const { exit } = useApp();
   const { columns, rows } = useWindowSize();
@@ -45,7 +47,11 @@ export function App({ manager: engine, configPath = '', configFile, open = openF
   const [focus, setFocus] = useState<View['focus']>('list');
   const [log, setLog] = useState<View['log']>({ top: 0, follow: true, query: '', search: 'off' });
   const [edit, setEdit] = useState<Omit<Edit, 'preview' | 'changed' | 'restarts' | 'heldBy'>>();
-  const [toast, setToast] = useState<Toast>();
+  const [toast, setToast] = useState<Toast | undefined>(() =>
+    pluginErrors.length
+      ? { text: pluginErrors.map((e) => `plugin ${e.source} not loaded: ${e.message}`).join(' · '), tone: 'error' }
+      : undefined,
+  );
   const [help, setHelp] = useState(false);
 
   const [quitting, setQuitting] = useState(false);
