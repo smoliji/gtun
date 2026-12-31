@@ -1,11 +1,15 @@
+import type { Param, ParamSpec, Value } from './params.js';
+
 export type TunnelStatus = 'off' | 'connecting' | 'up' | 'error' | 'done';
 
-/** Raw shape as written in the YAML config. */
+/** A validated tunnel entry from the YAML config. */
 export interface TunnelConfig {
   name: string;
-  /** Local port; editable from the UI. */
-  port: number;
-  /** Command template. `${port}` is replaced with the (possibly edited) local port.
+  /** List section; tunnels without `group:` fall into DEFAULT_GROUP. */
+  group: string;
+  /** Resolved params: the plugin's, the config's `params:` and a top-level `port:`. */
+  params: Param[];
+  /** Command template. `${name}` is replaced with the param's current value.
    *  Optional when a `plugin` is set — the plugin then supplies the command. */
   command?: string;
   /** Plugin name; pulls command/ready/onLine/actions from the registry. */
@@ -26,8 +30,10 @@ export interface Config {
 /** A line's ready check: a regex tested per line, or a custom predicate. */
 export type ReadyCheck = RegExp | ((line: string, ctx: TunnelContext) => boolean);
 
-/** A spawnable command resolved from a TunnelConfig + current port. */
+/** A spawnable command resolved from a TunnelConfig + current params. */
 export interface ResolvedCommand {
+  /** The command line as the user would type it. */
+  command: string;
   file: string;
   args: string[];
   ready?: ReadyCheck;
@@ -39,11 +45,15 @@ export interface Plugin {
   /** Name referenced by `plugin:` in the config. */
   name: string;
 
-  /** Build the shell command from the config entry + resolved port —
+  /** Build the shell command from the config entry + current params —
    *  what you'd otherwise write by hand in `command:`. */
   command(ctx: TunnelContext): string;
 
-  /** Default local port when the config omits one. */
+  /** Params this plugin takes. The config sets them by name at the top level
+   *  (`instance: …`) or overrides label and default under `params:`. */
+  params?: Record<string, ParamSpec>;
+
+  /** Default local port; shorthand for a `port` param with this default. */
   defaultPort?: number;
 
   /** When to flip the tunnel to `up`: a RegExp tested against each line,
@@ -61,8 +71,9 @@ export interface Plugin {
 
 export interface TunnelContext {
   name: string; // tunnel name from config
-  port: number; // current (possibly edited) local port
-  config: Record<string, unknown>; // raw config entry — plugin reads its own fields
+  port?: number; // current (possibly edited) local port, when the tunnel has one
+  params: Record<string, Value>; // current param values by name
+  config: Record<string, unknown>; // config entry with current param values merged in
   facts: Record<string, string>; // facts recorded via annotations so far
 }
 

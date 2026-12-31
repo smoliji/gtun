@@ -1,248 +1,284 @@
-import React, { useEffect, useReducer, useRef, useState } from 'react';
-import { Box, Text, useApp, useInput, useStdin, useStdout } from 'ink';
-import type { Action } from '../types.js';
-import type { TunnelManager } from '../tunnel.js';
-import { listWindowStart, TunnelList } from './TunnelList.js';
-import { LogPanel } from './LogPanel.js';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { spawn } from 'node:child_process';
+import { Text, useApp, useInput, useStdin, useWindowSize } from 'ink';
+import { current, ParamError, parseValue, portOf, primaryParam, toSeconds, valuesOf, type Value } from '../params.js';
+import type { PluginLoadError } from '../plugins/index.js';
+import type { Tunnel, TunnelManager } from '../tunnel.js';
 import { parseMouseEvents, type MouseEvent } from './mouse.js';
-import { timestampGray, type Theme } from './theme.js';
+import { Screen, hit, inspectorLogRows, paramAt, visibleLog } from './Screen.js';
+import type { Theme } from './theme.js';
+import type { Edit, Palette, Toast, View } from './view.js';
 
-interface Props {
-  manager: TunnelManager;
-  /** Terminal background theme; tunes the dim-prefix gray. */
-  theme?: Theme | null;
-}
+const PALETTES: Record<'dark' | 'light', Palette> = {
+  dark: { muted: '#9198a1', border: '#4d555e', timestamp: '#6e6e6e' },
+  light: { muted: '#59636e', border: '#b7bfc7', timestamp: '#8c959f' },
+};
+const FALLBACK: Palette = { muted: '#8a8a8a', border: '#8a8a8a', timestamp: '#8a8a8a' };
 
-type Focus = 'list' | 'log';
-type SearchMode = 'off' | 'input' | 'locked';
 
 // Keys owned by list navigation/control and the log workspace; a plugin action
 // bound to one of these is dropped so it can't shadow core behavior.
 const RESERVED_KEYS = new Set([
-  's', 'r', 'e', 'a', 'x', 'q', 'j', 'k', // list
-  'l', 'f', 'n', 'N', 'g', 'G', 'h', '/', // log workspace
+  's', 'S', 'r', 'e', 'a', 'x', 'c', 'q', 'j', 'k', 'l', 'h', '?', // list
+  'f', 'n', 'N', 'g', 'G', '/', // log
 ]);
 
-export function App({ manager, theme = null }: Props) {
-  const { exit } = useApp();
-  const { stdout } = useStdout();
-  const [, forceRender] = useReducer((n: number) => n + 1, 0);
+interface Props {
+  manager: TunnelManager;
+  /** Shown in the header, shortened with ~. */
+  configPath?: string;
+  /** Absolute config path, opened by `c`. */
+  configFile?: string;
+  /** How `c` opens a file; tests swap it out. */
+  open?: (path: string, onError: (message: string) => void) => void;
+  version?: string;
+  /** Terminal background theme; picks the gray shades. */
+  theme?: Theme | null;
+  pluginErrors?: PluginLoadError[];
+}
 
-  const [focus, setFocus] = useState<Focus>('list');
-  const [selected, setSelected] = useState(0);
-  const [editing, setEditing] = useState(false);
-  const [editBuffer, setEditBuffer] = useState('');
+export function App({ manager: engine, configPath = '', configFile, open = openFile, version = '', theme = null, pluginErrors = [] }: Props) {
+  const palette = theme ? PALETTES[theme] : FALLBACK;
+  const { exit } = useApp();
+  const { columns, rows } = useWindowSize();
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
+  const tunnels = engine.tunnels;
+  const [selected, setSelected] = useState(tunnels[0]!.name);
+  const [focus, setFocus] = useState<View['focus']>('list');
+  const [log, setLog] = useState<View['log']>({ top: 0, follow: true, query: '', search: 'off' });
+  const [edit, setEdit] = useState<Omit<Edit, 'preview' | 'changed' | 'restarts' | 'heldBy'>>();
+  const [toast, setToast] = useState<Toast | undefined>(() =>
+    pluginErrors.length
+      ? { text: pluginErrors.map((e) => `plugin ${e.source} not loaded: ${e.message}`).join(' · '), tone: 'error' }
+      : undefined,
+  );
+  const [help, setHelp] = useState(false);
+
   const [quitting, setQuitting] = useState(false);
 
-  const [follow, setFollow] = useState(true);
-  const [scrollTop, setScrollTop] = useState(0);
-  const [searchMode, setSearchMode] = useState<SearchMode>('off');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [matchIndex, setMatchIndex] = useState(0);
-  const [toast, setToast] = useState<string | undefined>();
-
-  // Re-render whenever a tunnel changes state or logs.
   useEffect(() => {
-    manager.on('change', forceRender);
-    manager.on('log', forceRender);
+    const onToast = (text: string) => setToast({ text, tone: text.startsWith('action error') ? 'error' : 'ok' });
+    engine.on('change', redraw);
+    engine.on('log', redraw);
+    engine.on('toast', onToast);
+    // Uptime and countdowns move on their own.
+    const tick = setInterval(() => {
+      if (engine.tunnels.some((x) => x.running)) redraw();
+    }, 1000);
     return () => {
-      manager.off('change', forceRender);
-      manager.off('log', forceRender);
+      engine.off('change', redraw);
+      engine.off('log', redraw);
+      engine.off('toast', onToast);
+      clearInterval(tick);
     };
-  }, [manager]);
-
-  useEffect(() => {
-    const onToast = (msg: string) => setToast(msg);
-    manager.on('toast', onToast);
-    return () => {
-      manager.off('toast', onToast);
-    };
-  }, [manager]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(undefined), 3000);
-    return () => clearTimeout(timer);
-  }, [toast]);
+  }, [engine]);
 
   // Warn once about plugin action keys that collide with reserved keys.
   useEffect(() => {
-    for (const t of manager.tunnels) {
-      for (const action of t.plugin?.actions ?? []) {
-        if (RESERVED_KEYS.has(action.key)) {
-          t.note(`action key "${action.key}" (${action.label}) ignored: reserved`);
-        }
+    for (const x of engine.tunnels) {
+      for (const action of x.actions) {
+        if (RESERVED_KEYS.has(action.key)) x.note(`action key "${action.key}" (${action.label}) ignored: reserved`);
       }
     }
-  }, [manager]);
+  }, [engine]);
 
-  // A different tunnel starts at the bottom with a fresh, unsearched view.
-  useEffect(() => {
-    setFollow(true);
-    setScrollTop(0);
-    setSearchMode('off');
-    setSearchQuery('');
-    setMatchIndex(0);
-  }, [selected]);
-
-  // Shutdown sequence: stop all, then exit once every process is gone.
+  // Shutdown: stop everything, then exit once every process is gone.
   useEffect(() => {
     if (!quitting) return;
     const tryExit = () => {
-      if (manager.allStopped()) exit();
+      if (engine.allStopped()) exit();
     };
-    manager.on('change', tryExit);
-    const timer = setTimeout(exit, 6000); // hard cap
+    engine.on('change', tryExit);
+    const timer = setTimeout(exit, 6000);
     tryExit();
     return () => {
-      manager.off('change', tryExit);
+      engine.off('change', tryExit);
       clearTimeout(timer);
     };
-  }, [quitting, manager, exit]);
+  }, [quitting]);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(undefined), 5000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+  useEffect(() => {
+    setLog({ top: 0, follow: true, query: '', search: 'off' });
+    setEdit(undefined);
+    setFocus((f) => (f === 'params' ? 'list' : f));
+  }, [selected]);
 
-  const tunnels = manager.tunnels;
-  const current = tunnels[selected];
+  const t = engine.get(selected);
+  const active = (x: Tunnel) => x.running && !x.stopping;
+  const order = tunnels.map((x) => x.name);
+  const move = (d: number) => setSelected(order[(order.indexOf(selected) + d + order.length) % order.length]!);
+  const panelRows = rows - 6;
+  const pageRows = Math.max(1, inspectorLogRows(t, panelRows));
 
-  // Keep a line of headroom: the full frame (log panel + status bar) must stay
-  // strictly shorter than the terminal, or Ink's in-place redraw scrolls and
-  // cascades. Frame height = logRows + 5, so cap logRows at rows - 7. No lower
-  // floor: a floor would push the frame past a short terminal and reintroduce
-  // the cascade; clamp to 1 so a tiny pane still renders a single row.
-  const logRows = Math.max(1, (stdout?.rows ?? 24) - 7);
-  const listWidth = computeListWidth(tunnels, stdout?.columns ?? 80);
+  const refused = (holder: Tunnel, port?: number): Toast => ({
+    text: `:${port} is used by ${holder.name}`,
+    keys: [['S', `force: stop ${holder.name}, start ${t.name}`]],
+    tone: 'error',
+  });
 
-  // The search bar borrows one log row while active, keeping the frame height
-  // (and the redraw budget) constant.
-  const searchActive = searchMode !== 'off';
-  const viewportRows = Math.max(1, logRows - (searchActive ? 1 : 0));
-
-  const allLines = current?.log ?? [];
-  const regex = compileRegex(searchQuery);
-  // While typing, filter to matching lines; once locked, keep the full log and
-  // jump between matches with n/N.
-  let displayed = allLines;
-  let matches: number[] = [];
-  if (searchQuery && regex) {
-    if (searchMode === 'input') displayed = allLines.filter((l) => regex.test(l.text));
-    else matches = matchIndices(allLines, regex);
-  }
-
-  const maxTop = Math.max(0, displayed.length - viewportRows);
-  const top = follow ? maxTop : Math.min(scrollTop, maxTop);
-  const window = displayed.slice(top, top + viewportRows);
-
-  const liveActions = (current?.plugin?.actions ?? []).filter((a) => !RESERVED_KEYS.has(a.key));
-
-  const beginQuit = () => {
-    setEditing(false);
-    setQuitting(true);
-    manager.stopAll();
+  const startStop = () => {
+    if (active(t)) return engine.stop(t.name);
+    const holder = engine.start(t.name);
+    if (holder) setToast(refused(holder, t.port));
   };
 
-  const clearSearch = () => {
-    setSearchMode('off');
-    setSearchQuery('');
-    setMatchIndex(0);
+  // --- parameters ------------------------------------------------------
+  // The parameter rows are a focus stop of their own. Arrows move between them;
+  // enter opens a field, enter again applies it and returns to moving.
+  const fresh = () => valuesOf(t.params);
+  const browse = (name: string) => {
+    const p = t.params.find((x) => x.name === name)!;
+    setEdit({ field: p.name, buffer: current(p), selected: true, values: fresh(), editing: false });
   };
-
-  const lockSearch = () => {
-    if (!searchQuery) return clearSearch();
-    setSearchMode('locked');
-    setMatchIndex(0);
-    const re = compileRegex(searchQuery);
-    const m = re ? matchIndices(allLines, re) : [];
-    if (m.length) centerOn(m[0], allLines.length);
+  const enterParams = (name?: string) => {
+    if (!t.params.length) return setFocus('log');
+    browse((t.params.find((x) => x.name === name) ?? primaryParam(t.params) ?? t.params[0]!).name);
+    setFocus('params');
   };
-
-  const scrollBy = (delta: number) => {
-    const next = Math.min(Math.max(0, top + delta), maxTop);
-    setScrollTop(next);
-    setFollow(next >= maxTop);
+  const field = edit ? t.params.find((p) => p.name === edit.field) : undefined;
+  const pending = (buffer: Value) => ({ ...edit!.values, [edit!.field]: buffer });
+  const leaveParams = (to: View['focus']) => {
+    setEdit(undefined);
+    setFocus(to);
   };
+  const setBuffer = (buffer: Value, error?: string) => setEdit({ ...edit!, buffer, selected: false, error });
 
-  const centerOn = (lineIdx: number, total: number) => {
-    const limit = Math.max(0, total - viewportRows);
-    setScrollTop(Math.min(Math.max(0, lineIdx - Math.floor(viewportRows / 2)), limit));
-    setFollow(false);
-  };
-
-  const jumpMatch = (dir: 1 | -1) => {
-    if (matches.length === 0) return;
-    const idx = (matchIndex + dir + matches.length) % matches.length;
-    setMatchIndex(idx);
-    centerOn(matches[idx]!, allLines.length);
-  };
-
-  const handleLogKeys = (input: string, key: KeyState) => {
-    if (key.escape) return searchMode !== 'off' ? clearSearch() : setFocus('list');
-    if (input === 'h' || key.leftArrow) return setFocus('list');
-    if (input === '/') {
-      setSearchMode('input');
-      setSearchQuery('');
-      return;
+  const commit = (): Record<string, Value> | undefined => {
+    if (!edit || !field) return undefined;
+    try {
+      return { ...edit.values, [field.name]: parseValue(field, edit.buffer) };
+    } catch (err) {
+      if (!(err instanceof ParamError)) throw err;
+      setBuffer(edit.buffer, err.message);
+      return undefined;
     }
-    if (input === 'n' && searchMode === 'locked') return jumpMatch(1);
-    if (input === 'N' && searchMode === 'locked') return jumpMatch(-1);
-    if (input === 'f') {
-      if (follow) return setFollow(false);
-      setFollow(true);
-      return setScrollTop(maxTop);
-    }
-    if (input === 'g') {
-      setFollow(false);
-      return setScrollTop(0);
-    }
-    if (input === 'G') {
-      setFollow(true);
-      return setScrollTop(maxTop);
-    }
-    if (key.pageDown || (key.ctrl && input === 'd')) return scrollBy(viewportRows);
-    if (key.pageUp || (key.ctrl && input === 'u')) return scrollBy(-viewportRows);
-    if (key.downArrow || input === 'j') return scrollBy(1);
-    if (key.upArrow || input === 'k') return scrollBy(-1);
+  };
+  const switchField = (d: number) => {
+    const i = t.params.findIndex((p) => p.name === edit!.field);
+    const next = t.params[i + d];
+    if (next) browse(next.name);
   };
 
-  // Mouse: click selects a tunnel / focuses a panel, wheel scrolls. The frame
-  // renders on the alternate screen from row 1, so screen rows map directly to
-  // list rows: border(1) + title(2) + margin(3) put the first tunnel on row 4.
-  const FIRST_LIST_ROW = 4;
-  const DOUBLE_CLICK_MS = 400;
+  /** Keys while moving between fields. Returns false for keys the list handlers should see (q, ?). */
+  const browseKey = (input: string, key: Parameters<Parameters<typeof useInput>[0]>[1]): boolean => {
+    if (key.escape || key.leftArrow || input === 'h') leaveParams('list');
+    else if (key.tab) leaveParams('log');
+    else if (key.upArrow || input === 'k') switchField(-1);
+    else if (key.downArrow || input === 'j') switchField(1);
+    else if (key.return || key.rightArrow || input === 'e') setEdit({ ...edit!, editing: true, selected: true });
+    else return false;
+    return true;
+  };
+
+  const editKey = (input: string, key: Parameters<Parameters<typeof useInput>[0]>[1]) => {
+    const p = field!;
+    if (key.escape) return browse(p.name);
+    if (key.ctrl && input === 'r') return setBuffer(p.base);
+    if (key.return) {
+      const values = commit();
+      if (!values) return;
+      const { holder, changed } = engine.apply(t.name, values);
+      const port = portOf(t.params, values);
+      if (holder && !changed && active(t)) {
+        setToast({ ...refused(holder, port), text: `not applied: :${port} is used by ${holder.name}` });
+        return;
+      }
+      if (holder) setToast({ text: `saved, but :${port} is used by ${holder.name}: starting will need S`, tone: 'warn' });
+      return browse(p.name);
+    }
+    const buf = edit!.selected ? '' : String(edit!.buffer);
+    switch (p.type) {
+      case 'port':
+      case 'number': {
+        const n = Number(edit!.buffer);
+        if (key.leftArrow) return setBuffer(n - 1);
+        if (key.rightArrow) return setBuffer(n + 1);
+        if (key.backspace || key.delete) return setBuffer(buf.slice(0, -1));
+        if (/^\d+$/.test(input)) return setBuffer(`${buf}${input}`.slice(0, p.type === 'port' ? 5 : 12));
+        return;
+      }
+      case 'boolean':
+        if (input === ' ' || key.leftArrow || key.rightArrow) setBuffer(!edit!.buffer);
+        return;
+      case 'choice': {
+        const opts = p.options!;
+        const i = opts.indexOf(String(edit!.buffer));
+        if (key.leftArrow) return setBuffer(opts[(i - 1 + opts.length) % opts.length]!);
+        if (key.rightArrow) return setBuffer(opts[(i + 1) % opts.length]!);
+        if (/^[1-9]$/.test(input) && opts[Number(input) - 1]) return setBuffer(opts[Number(input) - 1]!);
+        return;
+      }
+      case 'duration': {
+        const presets = p.presets ?? [];
+        const secs = toSeconds(edit!.buffer);
+        const at = presets.findIndex((x) => toSeconds(x) === secs);
+        if (presets.length && (key.leftArrow || key.rightArrow)) {
+          const next = at < 0 ? 0 : (at + (key.leftArrow ? -1 : 1) + presets.length) % presets.length;
+          return setBuffer(presets[next]!);
+        }
+        if (key.backspace || key.delete) return setBuffer(buf.slice(0, -1));
+        if (/^[0-9hms]+$/.test(input)) return setBuffer(`${buf}${input}`);
+        return;
+      }
+      default:
+        if (key.backspace || key.delete) return setBuffer(buf.slice(0, -1));
+        if (input && !key.ctrl && !key.meta && !key.leftArrow && !key.rightArrow) return setBuffer(`${buf}${input}`);
+    }
+  };
+
+  // --- log view ----------------------------------------------------------
+  const lines = visibleLog(t, { focus, selected, log } as View).length;
+  const maxTop = Math.max(0, lines - pageRows);
+  const scroll = (d: number) => {
+    const from = log.follow ? maxTop : Math.min(log.top, maxTop);
+    const top = Math.min(Math.max(0, from + d), maxTop);
+    setLog({ ...log, top, follow: top >= maxTop });
+  };
+
+  // Mouse: click selects a tunnel or focuses the log, double-click starts or stops, wheel scrolls.
   const { stdin } = useStdin();
-  const lastClick = useRef<{ y: number; at: number } | null>(null);
+  const lastClick = useRef<{ name: string; at: number }>(undefined);
   const mouse = useRef<(ev: MouseEvent) => void>(() => {});
   mouse.current = (ev) => {
-    if (quitting || editing || searchMode === 'input' || ev.type !== 'press') return;
-    const inList = ev.x <= listWidth;
-    if (ev.button === 0) {
-      if (!inList) return setFocus('log');
-      const now = Date.now();
-      const isDouble =
-        lastClick.current !== null &&
-        lastClick.current.y === ev.y &&
-        now - lastClick.current.at < DOUBLE_CLICK_MS;
-      lastClick.current = { y: ev.y, at: now };
-
-      const start = listWindowStart(selected, logRows, tunnels.length);
-      const idx = start + (ev.y - FIRST_LIST_ROW);
-      const onTunnel = idx >= start && idx < Math.min(tunnels.length, start + logRows);
-      if (onTunnel) {
-        setSelected(idx);
-        if (isDouble) {
-          const t = tunnels[idx]!;
-          if (t.status === 'up' || t.status === 'connecting') t.stop();
-          else t.start();
-        }
-      }
-      setFocus('list');
+    if (ev.type !== 'press' || help || log.search === 'input') return;
+    // An open field keeps the mouse out until enter or esc closes it.
+    if (edit?.editing && ev.button !== 0) return;
+    const target = hit(tunnels, selected, columns, rows, ev.x, ev.y);
+    if (ev.button === 64 || ev.button === 65) {
+      const d = ev.button === 64 ? -1 : 1;
+      if (target.panel === 'list') return move(d);
+      if (target.panel === 'detail' && !edit) return scroll(d * 3);
       return;
     }
-    if (ev.button === 64 || ev.button === 65) {
-      const dir = ev.button === 64 ? -1 : 1;
-      if (inList) setSelected((s) => Math.min(Math.max(0, s + dir), tunnels.length - 1));
-      else scrollBy(dir * 3);
+    if (ev.button !== 0) return;
+    if (target.panel === 'detail') {
+      const name = paramAt(tunnels, view, columns, ev.y);
+      if (!name) return edit ? leaveParams('log') : setFocus('log');
+      // A click on the active row opens it; on another row it moves there.
+      if (edit && edit.field === name && !edit.editing) return setEdit({ ...edit, editing: true, selected: true });
+      if (edit?.editing) return;
+      return enterParams(name);
     }
+    if (target.panel !== 'list') return;
+    if (edit) leaveParams('list');
+    else setFocus('list');
+    if (!target.tunnel) return;
+    const now = Date.now();
+    const last = lastClick.current;
+    const double = last !== undefined && last.name === target.tunnel && now - last.at < 500;
+    lastClick.current = { name: target.tunnel, at: now };
+    setSelected(target.tunnel);
+    if (!double) return;
+    lastClick.current = undefined;
+    const clicked = engine.get(target.tunnel);
+    if (active(clicked)) return engine.stop(clicked.name);
+    const holder = engine.start(clicked.name);
+    if (holder) setToast({ text: `:${clicked.port} is used by ${holder.name}`, keys: [['S', `force: stop ${holder.name}, start ${clicked.name}`]], tone: 'error' });
   };
-
   useEffect(() => {
     if (!stdin) return;
     const onData = (data: Buffer | string) => {
@@ -255,179 +291,103 @@ export function App({ manager, theme = null }: Props) {
   }, [stdin]);
 
   useInput((input, key) => {
-    if (quitting) return;
-    // SGR mouse reports and late OSC replies arrive on stdin too; they must
-    // not leak into key handling (or search input).
-    if (input.includes('[<') || input.includes(']11;')) return;
-
-    if (editing) {
-      if (key.escape) {
-        setEditing(false);
-      } else if (key.return) {
-        const port = Number(editBuffer);
-        if (Number.isInteger(port) && port >= 1 && port <= 65535) current?.setPort(port);
-        setEditing(false);
-      } else if (key.backspace || key.delete) {
-        setEditBuffer((b) => b.slice(0, -1));
-      } else if (/^\d$/.test(input) && editBuffer.length < 5) {
-        setEditBuffer((b) => b + input);
-      }
+    // A toast answers the last key; the next one dismisses it.
+    if (toast) setToast(undefined);
+    if (edit?.editing) return editKey(input, key);
+    if (edit && browseKey(input, key)) return;
+    if (log.search === 'input') {
+      if (key.escape) return setLog({ ...log, query: '', search: 'off' });
+      if (key.return) return setLog({ ...log, search: log.query ? 'locked' : 'off' });
+      if (key.backspace || key.delete) return setLog({ ...log, query: log.query.slice(0, -1) });
+      if (input && !key.ctrl && !key.meta) return setLog({ ...log, query: log.query + input, follow: true });
       return;
     }
-
-    if (searchMode === 'input') {
-      if (key.escape) clearSearch();
-      else if (key.return) lockSearch();
-      else if (key.backspace || key.delete) setSearchQuery((q) => q.slice(0, -1));
-      else if (input && !key.ctrl && !key.meta) setSearchQuery((q) => q + input);
+    if (help) {
+      if (key.escape || input === '?' || input === 'q') setHelp(false);
       return;
     }
-
-    if (key.ctrl && input === 'c') return beginQuit();
-    if (input === 'q') return beginQuit();
-    if (key.tab) return setFocus((f) => (f === 'list' ? 'log' : 'list'));
-
-    if (focus === 'log') return handleLogKeys(input, key);
-
-    // List focus: today's navigation/control plus plugin actions.
-    if (key.upArrow || input === 'k') {
-      setSelected((s) => (s - 1 + tunnels.length) % tunnels.length);
-    } else if (key.downArrow || input === 'j') {
-      setSelected((s) => (s + 1) % tunnels.length);
-    } else if (key.return || input === 's') {
-      if (current?.status === 'up' || current?.status === 'connecting') current.stop();
-      else current?.start();
-    } else if (input === 'r') {
-      current?.restart();
-    } else if (input === 'a') {
-      manager.startAll();
-    } else if (input === 'x') {
-      manager.stopAll();
-    } else if (input === 'l' || key.rightArrow) {
-      setFocus('log');
-    } else if (input === 'e') {
-      if (current) {
-        setEditBuffer(String(current.port));
-        setEditing(true);
-      }
-    } else if (current) {
-      const action = liveActions.find((a) => a.key === input);
-      if (action) current.runAction(action);
+    if (input === 'q' || (key.ctrl && input === 'c')) {
+      engine.shutdown();
+      return setQuitting(true);
     }
+    if (input === '?') return setHelp(true);
+    if (key.tab) return focus === 'list' ? enterParams() : setFocus('list');
+    if (focus === 'log') {
+      if (key.escape) return log.search !== 'off' ? setLog({ ...log, query: '', search: 'off' }) : setFocus('list');
+      if (input === 'h' || key.leftArrow) return setFocus('list');
+      if (input === '/' && t.log.length) return setLog({ ...log, query: '', search: 'input' });
+      if (input === 'f') return setLog({ ...log, follow: !log.follow, top: maxTop });
+      if (input === 'g') return setLog({ ...log, follow: false, top: 0 });
+      if (input === 'G') return setLog({ ...log, follow: true, top: maxTop });
+      if (key.pageDown || (key.ctrl && input === 'd')) return scroll(pageRows);
+      if (key.pageUp || (key.ctrl && input === 'u')) return scroll(-pageRows);
+      if (key.downArrow || input === 'j') return scroll(1);
+      if (key.upArrow || input === 'k') return scroll(-1);
+      return;
+    }
+    if (key.upArrow || input === 'k') return move(-1);
+    if (key.downArrow || input === 'j') return move(1);
+    if (key.return || input === 's') return startStop();
+    if (input === 'S') {
+      const holder = engine.force(t.name);
+      if (holder) setToast({ text: `stopping ${holder.name}, ${t.name} starts when it has exited`, tone: 'warn' });
+      return;
+    }
+    if (input === 'r') {
+      const holder = engine.restart(t.name);
+      if (holder) setToast(refused(holder, t.port));
+      return;
+    }
+    if (input === 'e') return enterParams();
+    if (input === 'a') {
+      const { started, skipped } = engine.startAll();
+      const names = skipped.length <= 2 ? skipped.join(', ') : String(skipped.length);
+      return setToast({ text: `started ${started.length}${skipped.length ? `, skipped ${names} (port used)` : ''}`, tone: skipped.length ? 'warn' : 'ok' });
+    }
+    if (input === 'x') return engine.stopAll();
+    if (input === 'c' && configFile) {
+      open(configFile, (err) => setToast({ text: `could not open the config: ${err}`, tone: 'error' }));
+      return setToast({ text: `opening ${configPath || configFile}; changes apply after a restart of gtun`, tone: 'ok' });
+    }
+    if (input === 'l' || key.rightArrow) return enterParams();
+    const action = t.actions.find((a) => a.key === input && !RESERVED_KEYS.has(a.key));
+    if (action) t.runAction(action);
   });
 
-  if (quitting) {
-    return (
-      <Box padding={1}>
-        <Text color="yellow">Shutting down tunnels…</Text>
-      </Box>
-    );
+  let view: View = { focus, selected, log, toast, help };
+  if (edit && field) {
+    const values = pending(edit.buffer);
+    const preview = t.preview(values);
+    const changed = changedPart(t.willRun, preview);
+    const holder = field.type === 'port' ? engine.holderOf(t, values) : undefined;
+    view = {
+      ...view,
+      edit: { field: edit.field, buffer: edit.buffer, values, editing: edit.editing, selected: edit.selected, error: edit.error, heldBy: holder?.name, preview, changed, restarts: active(t) && preview !== t.willRun },
+    };
+    if (edit.error) view.toast = { text: `${field.label}: ${edit.error}`, tone: 'error' };
   }
-
-  return (
-    <Box flexDirection="column">
-      <Box>
-        <TunnelList
-          tunnels={tunnels}
-          selected={selected}
-          editing={editing}
-          editBuffer={editBuffer}
-          width={listWidth}
-          maxRows={logRows}
-          focused={focus === 'list'}
-        />
-        <LogPanel
-          tunnel={current}
-          lines={window}
-          follow={follow}
-          focused={focus === 'log'}
-          search={{ mode: searchMode, query: searchQuery, matchIndex, matchCount: matches.length }}
-          dimHex={timestampGray(theme)}
-        />
-      </Box>
-      <StatusBar
-        focus={focus}
-        editing={editing}
-        searchMode={searchMode}
-        actions={liveActions}
-        toast={toast}
-      />
-    </Box>
-  );
-}
-
-/** Subset of Ink's key state used by the log-workspace handler. */
-type KeyState = {
-  escape: boolean;
-  return: boolean;
-  ctrl: boolean;
-  upArrow: boolean;
-  downArrow: boolean;
-  leftArrow: boolean;
-  pageUp: boolean;
-  pageDown: boolean;
-};
-
-function compileRegex(query: string): RegExp | null {
-  if (!query) return null;
-  try {
-    return new RegExp(query, 'i');
-  } catch {
-    return null;
+  if (columns < 40 || rows < 8) {
+    return <Text>{`terminal too small: ${columns}x${rows}, needs 40x8`}</Text>;
   }
+  if (quitting) return <Text>stopping tunnels…</Text>;
+  return <Screen tunnels={tunnels} view={view} columns={columns} rows={rows} version={version} configPath={configPath} palette={palette} />;
 }
 
-function matchIndices(lines: { text: string }[], re: RegExp): number[] {
-  const out: number[] = [];
-  lines.forEach((l, i) => {
-    if (re.test(l.text)) out.push(i);
-  });
-  return out;
+/** Opens a file in the desktop's default app for it, without blocking the TUI. */
+function openFile(path: string, onError: (message: string) => void): void {
+  const opener = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open';
+  const child = spawn(opener, [path], { stdio: 'ignore', detached: true });
+  child.on('error', (err) => onError(err.message));
+  child.on('exit', (code) => code && onError(`${opener} exited with ${code}`));
+  child.unref();
 }
 
-/**
- * Width of the left list: wide enough for the longest name (+ glyph, port,
- * border/padding), but never more than half the terminal so the log keeps room.
- * Names longer than the cap are truncated by the list itself.
- */
-function computeListWidth(tunnels: { name: string }[], columns: number): number {
-  const longest = tunnels.reduce((m, t) => Math.max(m, t.name.length), 0);
-  const desired = longest + 13; // glyph(2) + " :65535"(7) + border+padding(4)
-  const cap = Math.max(24, Math.floor(columns * 0.5));
-  return Math.min(Math.max(24, desired), cap);
+/** The token of `after` that differs from `before`, for highlighting the preview. */
+function changedPart(before: string, after: string): string {
+  if (before === after) return '';
+  const a = before.split(' ');
+  const b = after.split(' ');
+  const i = b.findIndex((w, n) => w !== a[n]);
+  return i < 0 ? '' : b[i]!;
 }
 
-function StatusBar({
-  focus,
-  editing,
-  searchMode,
-  actions,
-  toast,
-}: {
-  focus: Focus;
-  editing: boolean;
-  searchMode: SearchMode;
-  actions: Action[];
-  toast?: string;
-}) {
-  const text = hints(focus, editing, searchMode, actions);
-  return (
-    <Box paddingX={1}>
-      <Text color={toast ? 'yellow' : 'gray'} wrap="truncate-end">
-        {toast ?? text}
-      </Text>
-    </Box>
-  );
-}
-
-function hints(focus: Focus, editing: boolean, searchMode: SearchMode, actions: Action[]): string {
-  if (editing) return 'type port · enter confirm · esc cancel';
-  if (searchMode === 'input') return 'type to filter · enter lock · esc clear';
-  if (focus === 'log') {
-    return 'jk/↑↓ scroll · PgUp/PgDn page · g/G top/bottom · f follow · / search · n/N match · h/←/esc list';
-  }
-  const base =
-    '↑↓/jk move · s start/stop · r restart · e port · a all · x stop all · tab/→ log · q quit';
-  const actionHints = actions.map((a) => `${a.key} ${a.label}`).join(' · ');
-  return actionHints ? `${base} · ${actionHints}` : base;
-}

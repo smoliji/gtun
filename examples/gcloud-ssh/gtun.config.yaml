@@ -2,8 +2,11 @@
 # via a jump box. `gcloud compute ssh` opens the SSH session and
 # `-L ${port}:<target-host>:<target-port>` tunnels through it. `-N` means no
 # remote command, so there's no output to match — the tunnel is ready once the
-# port is listening.
+# port is listening. The jump box and zone are params, switchable in the UI.
 tunnels:
   - name: Redis via VM
-    command: 'gcloud compute ssh bastion --zone=ZONE --project=PROJECT --ssh-flag="-N -L ${port}:10.0.0.10:6379"'
+    command: 'gcloud compute ssh ${vm} --zone=${zone} --project=PROJECT --ssh-flag="-N -L ${port}:10.0.0.10:6379"'
     port: 6379
+    params:
+      vm: { label: Jump host, default: bastion }
+      zone: { type: choice, label: Zone, options: [europe-west1-b, europe-west1-c], default: europe-west1-b }

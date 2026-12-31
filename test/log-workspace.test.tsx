@@ -1,14 +1,15 @@
+import React from 'react';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import React from 'react';
 import { render } from 'ink-testing-library';
 import { App } from '../src/ui/App.js';
 import { Tunnel, TunnelManager } from '../src/tunnel.js';
+import { validate } from '../src/config.js';
 import type { PluginRegistry } from '../src/plugins/index.js';
-import type { Plugin, TunnelConfig } from '../src/types.js';
+import type { Plugin } from '../src/types.js';
 
 const tick = () => new Promise((r) => setTimeout(r, 60));
 
@@ -16,9 +17,19 @@ const tick = () => new Promise((r) => setTimeout(r, 60));
 // "MATCH-A" mid-string; strip escapes so assertions see the visible text.
 const strip = (s: string) => s.replace(/\x1b\[[0-9;]*m/g, '');
 
+const RIGHT = '\x1b[C';
+const LEFT = '\x1b[D';
+const ESC = '\x1b';
+const PAGE_UP = '\x1b[5~';
+const PAGE_DOWN = '\x1b[6~';
+
 function registryOf(...plugins: Plugin[]): PluginRegistry {
   const map = new Map(plugins.map((p) => [p.name, p]));
   return { get: (n) => map.get(n), names: () => [...map.keys()], errors: [] };
+}
+
+function manager(tunnels: object[], registry?: PluginRegistry): TunnelManager {
+  return new TunnelManager(validate({ tunnels }, registry).tunnels, registry);
 }
 
 /** Preload a tunnel's log; done before render so no listeners fire. */
@@ -26,9 +37,7 @@ function fill(t: Tunnel, texts: string[]): void {
   for (const text of texts) t.note(text);
 }
 
-function pad(n: number): string {
-  return String(n).padStart(2, '0');
-}
+const numbered = (n: number) => Array.from({ length: n }, (_, i) => `line-${String(i).padStart(2, '0')}`);
 
 function waitFor(check: () => boolean, ms = 2000): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -45,130 +54,196 @@ function waitFor(check: () => boolean, ms = 2000): Promise<void> {
   });
 }
 
-test('focus toggles key routing: j/k move the list, Tab hands them to the log', async () => {
-  const mgr = new TunnelManager([
+/** One tunnel with 60 log lines, rendered with the log focused. */
+async function logged(lines = numbered(60)) {
+  const mgr = manager([{ name: 'a', port: 5432, command: 'sleep 99' }]);
+  const t = mgr.tunnels[0]!;
+  fill(t, lines);
+  const r = render(<App manager={mgr} />);
+  await tick();
+  r.stdin.write('\t'); // params
+  await tick();
+  r.stdin.write('\t'); // log
+  await tick();
+  const frame = () => strip(r.lastFrame() ?? '');
+  return { ...r, mgr, t, frame };
+}
+
+test('focus routes keys: j/k move the list, tab tabs through params to the log where they scroll', async () => {
+  const mgr = manager([
     { name: 'alpha', port: 5432, command: 'sleep 99' },
     { name: 'beta', port: 6379, command: 'sleep 99' },
   ]);
   const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
+  const frame = () => strip(lastFrame() ?? '');
   await tick();
 
-  stdin.write('j'); // list focus: move to beta
+  stdin.write('j');
   await tick();
-  assert.match(lastFrame() ?? '', /Log — beta/);
+  assert.match(frame(), /╭─ beta /);
 
-  stdin.write('\t'); // focus the log
+  stdin.write('\t');
   await tick();
+  assert.match(frame(), /enter edit/, 'tab enters the params');
+  stdin.write('\t');
+  await tick();
+  assert.match(frame(), /↑↓ scroll/, 'tab again goes on to the log');
+
   stdin.write('k'); // log focus: scrolls, must NOT change selection
   await tick();
-  assert.match(lastFrame() ?? '', /Log — beta/);
+  assert.match(frame(), /╭─ beta /);
 
-  stdin.write('\x1b'); // esc: back to the list
+  stdin.write(ESC);
   await tick();
-  stdin.write('k'); // list focus again: move to alpha
+  stdin.write('k');
   await tick();
-  assert.match(lastFrame() ?? '', /Log — alpha/);
+  assert.match(frame(), /╭─ alpha /);
 
   unmount();
   mgr.stopAll();
 });
 
-test('scrollback windows the 500-line buffer with g/G', async () => {
-  const mgr = new TunnelManager([{ name: 'a', port: 5432, command: 'sleep 99' }]);
-  const t = mgr.tunnels[0]!;
-  fill(
-    t,
-    Array.from({ length: 60 }, (_, i) => `line-${pad(i)}`),
-  );
-
+test('→ enters the params, ← leaves them; ← leaves the log too', async () => {
+  const mgr = manager([{ name: 'alpha', port: 5432, command: 'sleep 99' }]);
   const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
+  const frame = () => strip(lastFrame() ?? '');
   await tick();
-  stdin.write('\t'); // focus the log
+  assert.match(frame(), /→ params/);
+
+  stdin.write(RIGHT);
   await tick();
+  assert.match(frame(), /enter edit\s+← esc list/);
+  assert.match(frame(), /─ params ─╮/);
+
+  stdin.write(LEFT);
+  await tick();
+  assert.match(frame(), /→ params/);
+
+  stdin.write(RIGHT);
+  await tick();
+  stdin.write('\t');
+  await tick();
+  assert.match(frame(), /↑↓ scroll/);
+  stdin.write(LEFT);
+  await tick();
+  assert.match(frame(), /→ params/);
+
+  unmount();
+  mgr.stopAll();
+});
+
+test('a tunnel without params goes from the list straight to the log', async () => {
+  const mgr = manager([{ name: 'bare', command: 'sleep 99' }]);
+  const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
+  const frame = () => strip(lastFrame() ?? '');
+  await tick();
+  assert.match(frame(), /tab log/);
+
+  stdin.write(RIGHT);
+  await tick();
+  assert.match(frame(), /↑↓ scroll/);
+
+  unmount();
+  mgr.stopAll();
+});
+
+test('scrollback windows the buffer with g/G', async () => {
+  const { frame, stdin, unmount, mgr } = await logged();
 
   // Follows the tail by default: newest visible, oldest windowed out.
-  assert.ok((lastFrame() ?? '').includes('line-59'), 'tail visible');
-  assert.ok(!(lastFrame() ?? '').includes('line-00'), 'head windowed out');
+  assert.ok(frame().includes('line-59'), 'tail visible');
+  assert.ok(!frame().includes('line-00'), 'head windowed out');
 
-  stdin.write('g'); // top
+  stdin.write('g');
   await tick();
-  assert.ok((lastFrame() ?? '').includes('line-00'), 'head visible after g');
-  assert.ok(!(lastFrame() ?? '').includes('line-59'), 'tail windowed out after g');
+  assert.ok(frame().includes('line-00'), 'head visible after g');
+  assert.ok(!frame().includes('line-59'), 'tail windowed out after g');
 
-  stdin.write('G'); // bottom
+  stdin.write('G');
   await tick();
-  assert.ok((lastFrame() ?? '').includes('line-59'), 'tail visible after G');
+  assert.ok(frame().includes('line-59'), 'tail visible after G');
 
   unmount();
   mgr.stopAll();
 });
 
-test('follow suspends on scroll-up and resumes on G', async () => {
-  const mgr = new TunnelManager([{ name: 'a', port: 5432, command: 'sleep 99' }]);
-  const t = mgr.tunnels[0]!;
-  fill(
-    t,
-    Array.from({ length: 60 }, (_, i) => `line-${pad(i)}`),
-  );
+test('PgUp and PgDn move a page', async () => {
+  const { frame, stdin, unmount, mgr } = await logged();
 
-  const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
+  stdin.write(PAGE_UP);
   await tick();
-  stdin.write('\t'); // focus the log
-  await tick();
+  assert.ok(!frame().includes('line-59'), 'tail paged out');
+  assert.ok(frame().includes('line-44'), 'previous page shown');
+  assert.match(frame(), /⏸ paused/);
 
-  stdin.write('k'); // scroll up -> follow off
+  stdin.write(PAGE_DOWN);
   await tick();
-
-  t.note('NEWLINE-XYZ'); // a fresh line arrives while follow is off
-  await tick();
-  assert.ok(!(lastFrame() ?? '').includes('NEWLINE-XYZ'), 'follow paused: new line not pulled in');
-
-  stdin.write('G'); // re-enable follow
-  await tick();
-  assert.ok((lastFrame() ?? '').includes('NEWLINE-XYZ'), 'follow resumed: new line visible');
+  assert.ok(frame().includes('line-59'), 'back at the tail');
+  assert.match(frame(), /▶ following/);
 
   unmount();
   mgr.stopAll();
 });
 
-test('/ filters live and n/N move between matches once locked', async () => {
-  const mgr = new TunnelManager([{ name: 'a', port: 5432, command: 'sleep 99' }]);
-  const t = mgr.tunnels[0]!;
-  fill(
-    t,
-    Array.from({ length: 50 }, (_, i) =>
-      i === 2 ? 'MATCH-A' : i === 47 ? 'MATCH-B' : `noise-${pad(i)}`,
-    ),
-  );
+test('follow suspends on scroll-up and resumes on f or G', async () => {
+  const { frame, stdin, unmount, mgr, t } = await logged();
+  assert.match(frame(), /▶ following/);
 
-  const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
+  stdin.write('k');
   await tick();
-  stdin.write('\t'); // focus the log
+  assert.match(frame(), /⏸ paused/);
+
+  t.note('NEWLINE-XYZ');
   await tick();
+  assert.ok(!frame().includes('NEWLINE-XYZ'), 'follow paused: new line not pulled in');
+
+  stdin.write('f');
+  await tick();
+  assert.ok(frame().includes('NEWLINE-XYZ'), 'f resumed following');
+
+  stdin.write('k');
+  await tick();
+  t.note('SECOND-XYZ');
+  await tick();
+  assert.ok(!frame().includes('SECOND-XYZ'));
+  stdin.write('G');
+  await tick();
+  assert.ok(frame().includes('SECOND-XYZ'), 'G resumed following');
+
+  unmount();
+  mgr.stopAll();
+});
+
+test('/ filters live, enter keeps the filter, esc clears it', async () => {
+  const lines = Array.from({ length: 50 }, (_, i) => (i === 2 ? 'MATCH-A' : i === 47 ? 'MATCH-B' : `noise-${i}`));
+  const { frame, stdin, unmount, mgr } = await logged(lines);
 
   stdin.write('/');
   await tick();
+  assert.match(frame(), /type to filter/);
   stdin.write('MATCH');
   await tick();
+  assert.ok(frame().includes('MATCH-A'), 'match A shown while filtering');
+  assert.ok(frame().includes('MATCH-B'), 'match B shown while filtering');
+  assert.ok(!frame().includes('noise-49'), 'non-matching lines filtered out');
+  assert.match(frame(), /\/MATCH▏\s+2 lines/);
 
-  // Live filter: only matching lines remain.
-  assert.ok(strip(lastFrame() ?? '').includes('MATCH-A'), 'match A shown while filtering');
-  assert.ok(strip(lastFrame() ?? '').includes('MATCH-B'), 'match B shown while filtering');
-  assert.ok(!strip(lastFrame() ?? '').includes('noise-01'), 'non-matching lines filtered out');
-
-  stdin.write('\r'); // lock -> centers on the first match
+  stdin.write('\r');
   await tick();
-  assert.ok(strip(lastFrame() ?? '').includes('MATCH-A'), 'first match centered');
-  assert.ok(!strip(lastFrame() ?? '').includes('MATCH-B'), 'far match off-screen');
+  assert.ok(frame().includes('MATCH-A'), 'filter kept');
+  assert.ok(!frame().includes('noise-49'));
+  assert.match(frame(), /\/MATCH\s+2 lines/);
+  assert.match(frame(), /↑↓ scroll/, 'keys go back to the log');
 
-  stdin.write('n'); // jump to the next match
+  stdin.write(ESC);
   await tick();
-  assert.ok(strip(lastFrame() ?? '').includes('MATCH-B'), 'next match centered');
-  assert.ok(!strip(lastFrame() ?? '').includes('MATCH-A'), 'previous match off-screen');
+  assert.ok(frame().includes('noise-49'), 'filter cleared');
+  assert.doesNotMatch(frame(), /\/MATCH/);
+  assert.match(frame(), /↑↓ scroll/, 'the first esc only clears the filter');
 
-  stdin.write('N'); // back to the first
+  stdin.write(ESC);
   await tick();
-  assert.ok(strip(lastFrame() ?? '').includes('MATCH-A'), 'previous match centered again');
+  assert.match(frame(), /→ params/);
 
   unmount();
   mgr.stopAll();
@@ -181,13 +256,13 @@ test('a string action runs via sh and echoes the command into the log', async ()
     command: () => 'sleep 99',
     actions: [{ key: 'y', label: 'write', run: () => `printf done > ${out}` }],
   };
-  const cfg: TunnelConfig = { name: 'a', port: 5432, plugin: 'act' };
-  const mgr = new TunnelManager([cfg], registryOf(plugin));
+  const mgr = manager([{ name: 'a', port: 5432, plugin: 'act' }], registryOf(plugin));
   const t = mgr.tunnels[0]!;
 
-  const { stdin, unmount } = render(<App manager={mgr} />);
+  const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
   await tick();
-  stdin.write('y'); // fire the action from the list
+  assert.match(strip(lastFrame() ?? ''), /y write/, 'the action is offered in the footer');
+  stdin.write('y');
   await tick();
 
   assert.ok(t.log.some((l) => l.text === `$ printf done > ${out}`), 'command echoed into the log');
@@ -205,15 +280,15 @@ test('an action key that collides with a reserved key is dropped and warned', as
     command: () => 'sleep 99',
     actions: [{ key: 's', label: 'bad', run: () => `printf x > ${out}` }],
   };
-  const cfg: TunnelConfig = { name: 'a', port: 5432, plugin: 'col' };
-  const mgr = new TunnelManager([cfg], registryOf(plugin));
+  const mgr = manager([{ name: 'a', port: 5432, plugin: 'col' }], registryOf(plugin));
   const t = mgr.tunnels[0]!;
 
   const { unmount, stdin } = render(<App manager={mgr} />);
   await tick();
 
-  assert.ok(
-    t.log.some((l) => l.text.includes('ignored: reserved')),
+  assert.equal(
+    t.log.filter((l) => l.text.includes('action key "s" (bad) ignored: reserved')).length,
+    1,
     'a reserved-key collision is warned once',
   );
 
@@ -221,25 +296,6 @@ test('an action key that collides with a reserved key is dropped and warned', as
   await tick();
   assert.equal(t.status, 'connecting');
   assert.ok(!existsSync(out), 'the colliding action never ran');
-
-  unmount();
-  mgr.stopAll();
-  await tick();
-});
-
-test('left/right arrows switch focus between the list and the log', async () => {
-  const mgr = new TunnelManager([{ name: 'alpha', port: 5432, command: 'sleep 99' }]);
-  const { lastFrame, stdin, unmount } = render(<App manager={mgr} />);
-  await tick();
-  assert.match(lastFrame() ?? '', /tab\/→ log/);
-
-  stdin.write('[C'); // right arrow -> log focus
-  await tick();
-  assert.match(lastFrame() ?? '', /h\/←\/esc list/);
-
-  stdin.write('[D'); // left arrow -> back to the list
-  await tick();
-  assert.match(lastFrame() ?? '', /tab\/→ log/);
 
   unmount();
   mgr.stopAll();

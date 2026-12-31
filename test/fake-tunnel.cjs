@@ -15,6 +15,8 @@ if (mode === 'done') {
 
 setTimeout(() => {
   console.log('Listening on port 5432');
+  // Extra arguments show which command line a restart actually ran.
+  if (process.argv.length > 3) console.log(`args ${process.argv.slice(3).join(' ')}`);
 }, 50);
 
 process.on('SIGTERM', () => {

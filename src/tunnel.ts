@@ -1,7 +1,8 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import { resolveCommand } from './config.js';
-import type { PluginRegistry } from './plugins/index.js';
+import { current, portOf, toSeconds, valuesOf, type Param, type Value } from './params.js';
+import { builtinPlugin, type PluginRegistry } from './plugins/index.js';
 import type {
   Action,
   ActionResult,
@@ -31,8 +32,22 @@ export interface StoredLine extends LogLine {
 
 export class Tunnel {
   readonly name: string;
-  port: number;
+  readonly group: string;
+  /** Session copies of the configured params; `value` holds an edit. */
+  readonly params: Param[];
   status: TunnelStatus = 'off';
+  pid?: number;
+  startedAt?: number;
+  /** When the tunnel last went up; a countdown runs from here. */
+  upAt?: number;
+  exitedAt?: number;
+  exitCode?: number;
+  /** Why the last start was refused, e.g. a held port. Cleared by the next start. */
+  refused?: string;
+  /** True between an intentional stop() and the process actually exiting. */
+  stopping = false;
+  /** Set on quit: no start, including a queued restart or force, spawns anything. */
+  closed = false;
   readonly log: StoredLine[] = [];
   /** Facts recorded by the plugin's onLine annotations; shown in the header. */
   readonly facts: Record<string, string> = {};
@@ -44,8 +59,6 @@ export class Tunnel {
 
   private proc?: ChildProcess;
   private upTimer?: NodeJS.Timeout;
-  /** True between an intentional stop() and the process actually exiting. */
-  private stopping = false;
 
   constructor(
     private readonly cfg: TunnelConfig,
@@ -53,26 +66,108 @@ export class Tunnel {
     registry?: PluginRegistry,
   ) {
     this.name = cfg.name;
-    this.port = cfg.port;
-    this.plugin = cfg.plugin ? registry?.get(cfg.plugin) : undefined;
+    this.group = cfg.group;
+    this.params = cfg.params.map((p) => ({ ...p }));
+    this.plugin = cfg.plugin ? (registry?.get(cfg.plugin) ?? builtinPlugin(cfg.plugin)) : undefined;
+  }
+
+  /** Plugin name, shown next to the tunnel name. */
+  get kind(): string | undefined {
+    return this.cfg.plugin;
+  }
+
+  get actions(): Action[] {
+    return this.plugin?.actions ?? [];
+  }
+
+  /** Local port the tunnel listens on, when it has a port param. */
+  get port(): number | undefined {
+    return portOf(this.params);
+  }
+
+  get running(): boolean {
+    return this.status === 'connecting' || this.status === 'up';
+  }
+
+  /** The command the next start runs. */
+  get willRun(): string {
+    return this.preview(valuesOf(this.params));
+  }
+
+  /** Seconds left of a countdown duration param while up. */
+  get left(): number | undefined {
+    const p = this.params.find((x) => x.type === 'duration' && x.countdown);
+    if (!p || this.status !== 'up' || this.upAt === undefined) return undefined;
+    return Math.max(0, (toSeconds(current(p)) ?? 0) - Math.floor((Date.now() - this.upAt) / 1000));
+  }
+
+  /** The command these values would run; empty when the plugin throws. */
+  preview(values: Record<string, Value>): string {
+    try {
+      return resolveCommand(this.cfg, this.plugin, values).command;
+    } catch {
+      return '';
+    }
+  }
+
+  /**
+   * Store session values. A running tunnel restarts only when its command changed.
+   * Returns whether anything changed.
+   */
+  apply(values: Record<string, Value>): boolean {
+    const before = this.willRun;
+    const diff: string[] = [];
+    for (const p of this.params) {
+      const next = values[p.name];
+      if (next === undefined || next === current(p)) continue;
+      diff.push(`${p.name} ${String(current(p))}→${String(next)}`);
+      p.value = next === p.base ? undefined : next;
+    }
+    if (!diff.length) return false;
+    const restarts = this.running && !this.stopping && this.willRun !== before;
+    this.append('sys', `params changed: ${diff.join(', ')}${restarts ? '; restarting' : this.running ? ' (no restart needed)' : ''}`);
+    this.emitter.emit('change', this);
+    if (restarts) this.restart();
+    return true;
+  }
+
+  /** Mark a start as refused without spawning anything. */
+  refuse(reason: string): void {
+    this.refused = reason;
+    this.exitedAt = Date.now();
+    this.append('sys', `refused: ${reason}`, 'error');
+    this.lastError = reason;
+    if (this.status === 'error') this.emitter.emit('change', this);
+    else this.setStatus('error');
+  }
+
+  /** Run fn once the process is gone (right away when nothing runs). */
+  whenStopped(fn: () => void): void {
+    if (!this.proc) return fn();
+    this.once('off', fn);
   }
 
   start(): void {
-    if (this.status === 'connecting' || this.status === 'up') return;
+    if (this.closed || this.status === 'connecting' || this.status === 'up') return;
 
     let resolved: ResolvedCommand;
     try {
       // The plugin's command()/ready pattern run here; a throw must fail this
       // tunnel, not propagate out of the key handler and take down the TUI.
-      resolved = resolveCommand(this.cfg, this.port, this.plugin);
+      resolved = resolveCommand(this.cfg, this.plugin, valuesOf(this.params));
     } catch (err) {
       this.fail((err as Error).message);
       return;
     }
-    const { file, args, ready } = resolved;
+    const { command, file, args, ready } = resolved;
     this.lastError = undefined;
+    this.refused = undefined;
+    this.startedAt = Date.now();
+    this.upAt = undefined;
+    this.exitedAt = undefined;
+    this.exitCode = undefined;
     this.setStatus('connecting');
-    this.append('sys', `$ ${file} ${args.join(' ')}`);
+    this.append('sys', `$ ${command}`);
 
     let proc: ChildProcess;
     try {
@@ -87,6 +182,7 @@ export class Tunnel {
       return;
     }
     this.proc = proc;
+    this.pid = proc.pid;
 
     proc.stdout?.on('data', (d: Buffer) => this.onData(d, 'out', ready));
     proc.stderr?.on('data', (d: Buffer) => this.onData(d, 'err', ready));
@@ -99,6 +195,8 @@ export class Tunnel {
     proc.on('exit', (code, signal) => {
       this.clearUpTimer();
       this.proc = undefined;
+      this.exitedAt = Date.now();
+      this.exitCode = code ?? undefined;
       if (this.stopping) {
         this.stopping = false;
         this.setStatus('off');
@@ -132,7 +230,9 @@ export class Tunnel {
       this.setStatus('off');
       return;
     }
+    if (this.stopping) return;
     this.stopping = true;
+    this.emitter.emit('change', this);
     this.clearUpTimer();
     this.killGroup(proc, 'SIGTERM');
     setTimeout(() => {
@@ -146,16 +246,6 @@ export class Tunnel {
       this.stop();
     } else {
       this.start();
-    }
-  }
-
-  setPort(port: number): void {
-    if (port === this.port) return;
-    this.port = port;
-    this.emitter.emit('change', this);
-    if (this.status === 'connecting' || this.status === 'up') {
-      this.append('sys', `port changed to ${port}, restarting`);
-      this.restart();
     }
   }
 
@@ -264,7 +354,8 @@ export class Tunnel {
   }
 
   private ctx(): TunnelContext {
-    return { name: this.name, port: this.port, config: this.cfg, facts: this.facts };
+    const params = valuesOf(this.params);
+    return { name: this.name, port: this.port, params, config: { ...this.cfg, ...params }, facts: this.facts };
   }
 
   private killGroup(proc: ChildProcess, signal: NodeJS.Signals): void {
@@ -303,6 +394,7 @@ export class Tunnel {
   private setStatus(status: TunnelStatus): void {
     if (this.status === status) return;
     this.status = status;
+    if (status === 'up') this.upAt = Date.now();
     this.emitter.emit('change', this);
   }
 
@@ -322,19 +414,105 @@ export class TunnelManager extends EventEmitter {
     this.tunnels = configs.map((c) => new Tunnel(c, this, registry));
   }
 
-  startAll(): void {
-    for (const t of this.tunnels) t.start();
+  get(name: string): Tunnel {
+    const t = this.tunnels.find((x) => x.name === name);
+    if (!t) throw new Error(`no tunnel named ${name}`);
+    return t;
   }
 
-  /** Stop everything. Used on quit. */
+  /**
+   * Another tunnel that runs on the port `t` would use with these values. Only
+   * one process can listen on a local port, so starting `t` would fail anyway.
+   */
+  holderOf(t: Tunnel, values: Record<string, Value> = {}): Tunnel | undefined {
+    const port = portOf(t.params, values);
+    if (port === undefined) return undefined;
+    return this.tunnels.find((o) => o !== t && o.running && o.port === port);
+  }
+
+  /** Starts the tunnel unless its port is held. Returns the holder when refused. */
+  start(name: string): Tunnel | undefined {
+    const t = this.get(name);
+    if (t.running) return undefined;
+    const holder = this.holderOf(t);
+    if (holder) {
+      t.refuse(`port ${t.port} is already used by ${holder.name}`);
+      return holder;
+    }
+    t.start();
+    return undefined;
+  }
+
+  /** Stops whoever holds the port, then starts this tunnel once the holder has exited. */
+  force(name: string): Tunnel | undefined {
+    const t = this.get(name);
+    const holder = this.holderOf(t);
+    if (!holder) {
+      this.start(name);
+      return undefined;
+    }
+    t.note(`force: stopping ${holder.name} to free port ${t.port}`);
+    holder.whenStopped(() => this.start(name));
+    holder.stop();
+    return holder;
+  }
+
+  stop(name: string): void {
+    this.get(name).stop();
+  }
+
+  /** Restarts a running tunnel; starts a stopped one. Returns the holder when its port is taken. */
+  restart(name: string): Tunnel | undefined {
+    const t = this.get(name);
+    if (!t.running) return this.start(name);
+    t.restart();
+    return undefined;
+  }
+
+  /**
+   * Applies session values. A tunnel that would move onto a port another tunnel
+   * runs on is left as it is and the holder is returned.
+   */
+  apply(name: string, values: Record<string, Value>): { holder?: Tunnel; changed: boolean } {
+    const t = this.get(name);
+    const holder = t.port !== portOf(t.params, values) ? this.holderOf(t, values) : undefined;
+    if (holder && t.running) {
+      t.note(`not applied: port ${portOf(t.params, values)} is used by ${holder.name}`);
+      return { holder, changed: false };
+    }
+    return { holder, changed: t.apply(values) };
+  }
+
+  /** Starts every stopped tunnel whose port is free. */
+  startAll(): { started: string[]; skipped: string[] } {
+    const started: string[] = [];
+    const skipped: string[] = [];
+    for (const t of this.tunnels) {
+      if (t.running || t.status === 'done') continue;
+      const holder = this.holderOf(t);
+      if (holder) {
+        skipped.push(t.name);
+        t.note(`skipped: port ${t.port} is used by ${holder.name}`);
+        continue;
+      }
+      t.start();
+      started.push(t.name);
+    }
+    return { started, skipped };
+  }
+
   stopAll(): void {
     for (const t of this.tunnels) t.stop();
   }
 
+  /** Stop everything for good: a restart or force still waiting on an exit starts nothing. */
+  shutdown(): void {
+    for (const t of this.tunnels) t.closed = true;
+    this.stopAll();
+  }
+
   /** True once no tunnel still holds a running process. */
   allStopped(): boolean {
-    return this.tunnels.every(
-      (t) => t.status === 'off' || t.status === 'error' || t.status === 'done',
-    );
+    return this.tunnels.every((t) => !t.running);
   }
 }
