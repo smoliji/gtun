@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
 ### Added
 
 - Named, typed params: `params:` declares values a command takes as `${name}`
@@ -80,5 +82,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - TUI to launch, stop, restart and watch tunnels from a YAML config.
 - CI and release to GitHub Packages (`@smoliji/gtun`).
 
-[Unreleased]: https://github.com/smoliji/gtun/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/smoliji/gtun/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/smoliji/gtun/releases/tag/v0.2.0
 [0.1.0]: https://github.com/smoliji/gtun/releases/tag/v0.1.0
