@@ -30,7 +30,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   `y` (copy psql) / `o` (open client) actions.
 - Log workspace: focus the log panel (`Tab`/`l`/`→`) for scrollback (`j`/`k`,
   `PgUp`/`PgDn`, `g`/`G`), a follow toggle (`f`) that auto-scrolls to newest, and
-  regex search (`/`, then `n`/`N` between matches).
+  a case-insensitive line filter (`/`).
 - Mouse support: click a tunnel to select it, double-click to start/stop it,
   click the log panel to focus it, wheel scrolls the log (over the list it
   moves the selection).
@@ -51,9 +51,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - The `cloud-sql-proxy` plugin declares its params (`instance`, `privateIp`,
   `port`), `y` copies a `mysql` command on port 3306, and `o` opens `postgres://`
   or `mysql://` by port. Plugins get the values as `ctx.params`.
-- Reworked the README: a wordmark and an animated demo rendered from gtun's own
-  UI (`assets/demo/make.sh`, checked in CI), a compact key reference, and a link
-  to the demo page.
+- Rewrote the README: a wordmark and an animated demo rendered from gtun's own
+  UI (`assets/demo/make.sh`, checked in CI), a link to the demo page, and shorter
+  prose that leaves the full key list to `?`.
 - Reorganized `examples/` into one config per scenario (`gcloud`, `gcloud-raw`,
   `gcloud-ssh`, `plugin`, `simple`), with a minimal self-contained plugin under
   `examples/plugin/`.

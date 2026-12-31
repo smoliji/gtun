@@ -5,44 +5,41 @@
   </picture>
 </p>
 
-<p align="center">
-  Every tunnel you need today, in one terminal window.<br>
-  Start, stop and watch <code>gcloud</code> IAP, <code>cloud-sql-proxy</code>, SSH forwards or any shell command from one YAML file.
-</p>
+gtun runs the tunnels listed in a YAML file and shows their state and logs in
+one terminal window. A tunnel is any long-running shell command: a `gcloud` IAP
+tunnel, `cloud-sql-proxy`, an SSH forward.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/demo-light.svg">
-    <img alt="gtun with six tunnels in three groups: two databases up, one connecting, a redis forward off, a failed IAP tunnel and a finished migration job. The selection moves down to the redis forward, → enters its params, ↑ selects the zone, Enter opens it, → picks the next zone and Enter applies it, so the command preview and the list mark the change. ← returns to the list, the selection moves to the failed tunnel and ? opens the key reference. The bar under the window lights each key as it is pressed." src="assets/demo-light.svg" width="876">
+    <img alt="gtun screenshot" src="assets/demo-light.svg" width="876">
   </picture>
   <br>
-  <sub>Made-up tunnels, rendered by <a href="assets/demo/make.sh">assets/demo/make.sh</a> · <a href="https://smoliji.github.io/gtun/">interactive demo</a></sub>
+  <sub>Rendered by <a href="assets/demo/make.sh">assets/demo/make.sh</a> · <a href="https://smoliji.github.io/gtun/">interactive demo</a></sub>
 </p>
 
-Each tunnel is a shell command with `${port}` (or any other named param) in it,
-so gtun needs no wrapper and nothing extra installed. Every tunnel runs in its own process group, and
-quitting gtun takes all of them down with their children. Plugins add ready
-detection, log coloring and keys for the tools you run every day;
-`cloud-sql-proxy` ships built in.
+## Install
 
-`○` off · `◐` connecting · `●` up · `✓` done · `✗` error
-
-## Try it
-
-You need Node 22 or newer and pnpm. No cloud access is needed: the bundled
-example runs a few local processes.
+gtun needs Node 22 or newer. The package is on GitHub Packages, which requires a
+GitHub token with `read:packages` even for public packages:
 
 ```sh
-git clone https://github.com/smoliji/gtun && cd gtun
-pnpm install && pnpm dev examples/simple/gtun.config.yaml
+echo "@smoliji:registry=https://npm.pkg.github.com" >> ~/.npmrc
+echo "//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN" >> ~/.npmrc
+npm install -g @smoliji/gtun
 ```
 
-Move with <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to start a tunnel, <kbd>→</kbd> to change its params and <kbd>Tab</kbd> to read its log.
+Or from a clone, with pnpm:
 
-## Configure
+```sh
+pnpm install && pnpm build && pnpm link --global
+```
 
-A config is a list of tunnels. Each one has a `name` and a `command`:
+`pnpm dev examples/simple/gtun.config.yaml` runs it without building. That
+config only starts local processes (it uses `python3` and `sleep`).
+
+## Config
 
 ```yaml
 tunnels:
@@ -51,20 +48,32 @@ tunnels:
     command: cloud-sql-proxy acme-prod:europe-west1:orders-db --port ${port}
     port: 5432
     readyPattern: "Listening on|ready for new connections"
+    env:
+      GOOGLE_APPLICATION_CREDENTIALS: /path/to/key.json
 ```
 
-- `command` runs through `sh -c`. `${port}` and every other declared param is replaced with its current value; anything else, such as `$HOME`, is left to the shell.
-- `port` is optional. It is shorthand for a param of type `port` and is what the list shows next to the name. Only one process can listen on a local port, so starting a second tunnel on a port that another one holds fails right away; <kbd>S</kbd> stops the holder and starts the new one.
-- `group` is optional. Tunnels without one fall into `default`. Groups are listed in the order their first tunnel appears in the file.
-- `readyPattern` is an optional case-insensitive regex. The first log line it matches flips the tunnel to `● up`. Leave it out and a tunnel counts as up once it has stayed alive for a moment.
-- `env` is an optional map of extra environment variables.
+`gtun path/to/config.yaml` uses that file. Without an argument gtun looks for
+`gtun.config.yaml` or `gtun.yaml` in the current directory and then in
+`~/.config/gtun/`. The file is read once at startup.
+
+Only `name` and `command` are required. The command runs through `sh -c` in its
+own process group. Stopping a tunnel sends SIGTERM to the group, then SIGKILL if
+it is still alive after four seconds, and quitting gtun stops every tunnel first.
+
+A tunnel is `◐` connecting until a log line matches `readyPattern`, a
+case-insensitive regex, and then `●` up. Without a pattern it counts as up after
+1.5 seconds alive. Exit code 0 ends in `✓` done, any other exit in `✗` error.
+
+`port` is the local port the tunnel listens on. gtun refuses to start a tunnel
+whose port is used by another running tunnel. `S` stops that one and starts the
+new one.
+
+`group` sorts tunnels into sections of the list; tunnels without one go to
+`default`. The last 500 log lines of each tunnel are kept.
 
 ### Params
 
-`params` declares named values a command takes. Each shows in the right panel
-with its label and default, and can be changed there for the session (the file
-is never rewritten). A running tunnel restarts only when the change alters its
-command.
+`${port}` above is a param. `params` declares more of them:
 
 ```yaml
   - name: stage-redis
@@ -72,166 +81,102 @@ command.
     port: 6379
     params:
       vm: { label: Jump host, default: jumper }
-      zone: { type: choice, label: Zone, options: [europe-west3-a, europe-west3-c], default: europe-west3-c }
+      zone: { type: choice, options: [europe-west3-a, europe-west3-c], default: europe-west3-c }
 
   - name: caffeinate
     command: caffeinate -u -t ${awake}
     params:
-      awake: { type: duration, label: Stay awake for, default: 1h, presets: [30m, 1h, 2h], countdown: true }
+      awake: { type: duration, default: 1h, presets: [30m, 1h, 2h], countdown: true }
 ```
 
-| Type       | Value                       | Edited with                       | In the command                |
-| ---------- | --------------------------- | --------------------------------- | ----------------------------- |
-| `string`   | any text (the default type) | typing                            | as written                    |
-| `number`   | a number                    | digits, `←` `→` step by one       | as written                    |
-| `port`     | 1–65535                     | digits, `←` `→` step by one       | as written                    |
-| `boolean`  | `true` / `false`            | `Space` or `←` `→`                | `flag:` text when on, else nothing (`true`/`false` without a flag) |
-| `choice`   | one of `options`            | `←` `→`, or `1`–`9`               | as written                    |
-| `duration` | `90`, `45m`, `1h30m`        | `←` `→` through `presets`, typing | seconds                       |
+Params show in the right panel and can be edited there. An edit lasts until gtun
+quits, the file is not rewritten. If the edit changes the command of a running
+tunnel, the tunnel restarts.
 
-`label` names the param in the panel, `default` is its value (a top-level key of
-the same name, like `port: 5432`, sets it too). `primary: true` picks the param
-the list shows; without it the list shows the port, or the only param.
-`countdown: true` on a duration shows the time left while the tunnel is up.
+The types are `string` (the default), `number`, `port`, `boolean`, `choice` and
+`duration`. A `choice` takes one of its `options`. A `duration` is written as
+`90`, `45m` or `1h30m` and reaches the command in seconds; `presets` are the
+values the editor steps through and `countdown: true` shows the time left while
+the tunnel is up. A `boolean` with `flag: --verbose` puts that text into the
+command when on and nothing when off. Without `flag` it puts `true` or `false`.
 
-gtun looks for `gtun.config.yaml` (or `gtun.yaml`) in the current directory, then
-in `~/.config/gtun/`. Or just pass a path: `gtun path/to/config.yaml`.
+Every param needs a value, either `default` or a key of the same name on the
+tunnel, the way `port: 6379` is set above. Booleans default to false. The list
+shows the port next to the tunnel name; `primary: true` on a param shows that
+one instead.
 
-More scenarios (raw `gcloud`, an SSH jump box, plugins) live in
-[`examples/`](examples/).
+Only declared params are substituted. `$HOME` or `${HOME}` reach the shell as
+written.
+
+[`examples/`](examples/) has configs for raw `gcloud`, an SSH jump host and
+plugins.
 
 ## Keys
 
-| Key             | Action                                                  |
-| --------------- | ------------------------------------------------------- |
-| `↑` `↓` `j` `k` | move selection                                          |
-| `Enter` / `s`   | start or stop the tunnel                                |
-| `S`             | force start: stop the tunnel that holds the port first  |
-| `r`             | restart                                                 |
-| `a` / `x`       | start all (skipping held ports) / stop all              |
-| `→` `l` `Tab`   | into the params                                         |
-| `c`             | open the config file in its default app                 |
-| `?`             | all keys                                                |
-| `q` / `Ctrl-C`  | quit (stops every tunnel first)                         |
+`↑` `↓` select a tunnel, `Enter` starts or stops it, `r` restarts it. `a` starts
+all tunnels, skipping those whose port is taken, and `x` stops all. `→` goes to
+the params and `Tab` from there to the log, where `/` filters lines and `f`
+toggles follow. `c` opens the config file in its default app. `q` quits. `?`
+lists the rest.
 
-In the params, `↑` `↓` move between fields and `Enter` opens one. Change the
-value, then `Enter` applies it and you are back to moving; `Esc` cancels.
-`Ctrl-R` puts the configured value back. `←` or `Esc` returns to the list, `Tab`
-goes on to the log. Changed values are marked with `*`.
-
-The mouse works too: click to select, double-click to start or stop, click a
-param to select it and again to edit it, wheel to move or scroll. Hold `Shift`
-(or `Option`/`Alt`, depending on your terminal) to select text natively instead.
-
-<details>
-<summary><b>Log</b>: scrollback, follow and search</summary>
-
-<br>
-
-`Tab` from the params (or from a tunnel without params) focuses the log; `Esc`,
-`←` or `Tab` hand it back to the list.
-
-| Key                             | Action                                |
-| ------------------------------- | ------------------------------------- |
-| `j` `k` `↑` `↓`                 | scroll a line                         |
-| `PgUp` `PgDn` `Ctrl-U` `Ctrl-D` | scroll a page                         |
-| `g` / `G`                       | jump to top / bottom                  |
-| `f`                             | toggle follow (auto-scroll to newest) |
-| `/`                             | filter the log (case-insensitive)     |
-| `Esc`                           | clear the filter, or return to the list |
-
-Follow stays on while you're sitting at the bottom of the log. Scroll up and it
-pauses; `G` or `f` turns it back on. The panel shows `▶ following`, or a yellow
-`⏸ paused` while it's suspended. In search, type to filter live and press `Enter`
-to keep the filter while you scroll.
-
-</details>
+The mouse selects, starts and stops with a double click, and scrolls. Because
+gtun captures the mouse, selecting text needs `Shift` or `Option` held,
+depending on the terminal.
 
 ## Plugins
 
-A `plugin:` field pulls the command, ready detection, log coloring and action
-keys out of a plugin, so you describe a tunnel with a few fields instead of
-hand-writing the command:
+A plugin supplies the command and ready check for one kind of tunnel, so the
+config only names what differs. `cloud-sql-proxy` is built in:
 
 ```yaml
 tunnels:
   - name: orders-db
     plugin: cloud-sql-proxy
     instance: acme-prod:europe-west1:orders-db
-    port: 5433   # optional, defaults to 5432
+    port: 5433
 ```
 
-The built-in `cloud-sql-proxy` plugin declares three params: `instance`,
-`privateIp` (adds `--private-ip`) and `port` (default 5432). It marks the tunnel
-up on the listening line, colors errors, trims and dims the log timestamps, and
-binds `y` (copy a `psql`, or `mysql` on port 3306, invocation) and `o` (open a
-client) while the tunnel is selected. Plugin keys show up in the footer and
-can't clobber the keys above.
+`instance` is required. `port` defaults to 5432 and `privateIp: true` adds
+`--private-ip`. The plugin shortens the timestamps in the log and colors error
+lines. It adds two keys: `y` copies a `psql` command for the tunnel (`mysql` on
+port 3306) and `o` opens a `postgres://` or `mysql://` URL. Both include `user`
+if the tunnel sets it, and both call macOS commands (`pbcopy`, `open`).
 
-`plugin:` is additive. A tunnel with a plain `command:` behaves exactly as it did
-before, and anything you set explicitly (`command:`, `readyPattern:`, `port:`)
-wins over the plugin's version.
+`command` and `readyPattern` set on the tunnel take precedence over the plugin.
 
-<details>
-<summary><b>Writing a plugin</b>: one typed <code>.mjs</code> module</summary>
+Your own plugins are `.mjs` or `.js` files in `~/.config/gtun/plugins/`. Each
+default-exports a plugin or an array of them:
 
-<br>
-
-Drop an ES module into `~/.config/gtun/plugins/` (it respects `$XDG_CONFIG_HOME`)
-that default-exports a `Plugin`, or an array of them. gtun scans the directory at
-startup and registers each by `name`. A user plugin can shadow a built-in of the
-same name, and one that throws while importing is disabled with a visible message
-instead of taking the whole app down. The `Plugin` type ships with the package,
-so you get autocomplete:
-
-```ts
-import type { Plugin } from '@smoliji/gtun';
-
+```js
 export default {
-  name: 'cloud-sql-proxy',                // referenced by `plugin:` in the config
-  params: {                               // shown and edited in the right panel
-    instance: { label: 'Instance' },
-    port: { type: 'port', label: 'Port', default: 5432 },
+  name: 'port-forward',
+  params: {
+    target: { label: 'Target' },
+    remote: { type: 'number', label: 'Remote port', default: 80 },
+    port: { type: 'port', default: 8080 },
   },
-  command: (ctx) => `cloud-sql-proxy ${ctx.params.instance} --port ${ctx.params.port}`,
-  ready: /Listening on/,                  // RegExp, or (line, ctx) => boolean
-  onLine: (line, ctx) => { /* color, rewrite, hide, or record a header fact */ },
-  actions: [/* key -> action while the tunnel is selected */],
-} satisfies Plugin;
+  command: ({ params }) => `kubectl port-forward ${params.target} ${params.port}:${params.remote}`,
+  ready: /Forwarding from/,
+  onLine: (line) => (/error/i.test(line.text) ? { level: 'error' } : undefined),
+  actions: [{ key: 'o', label: 'open', run: ({ port }) => `open http://127.0.0.1:${port}` }],
+};
 ```
 
-`onLine` runs on every log line before it's stored. Return a `LineAnnotation` to
-set a color level, rewrite or hide the text, or record a fact for the log header.
-An `Action` returns a shell string (gtun runs it through `sh -c` and echoes it),
-an `{ exec, notify }` object, or nothing at all when it already did its work in
-JS.
+`name` and `command` are required. `ready` is a regex or a function of the line.
+`onLine` sees every log line and can return a color level (`ok`, `warn`,
+`error`, `info`), replacement text, or `hide: true`. An action is a key that
+works while the tunnel is selected. Its `run` returns a shell command for gtun
+to run, or does the work itself and returns nothing. Keys gtun already uses are
+ignored. The `Plugin` type ships with the package: with `@smoliji/gtun`
+installed where the editor can resolve it, `/** @type {import('@smoliji/gtun').Plugin} */`
+on the export gives autocomplete.
 
-The built-in `cloud-sql-proxy` is the reference implementation. For something
-minimal that runs offline, copy
+A plugin with the name of a built-in replaces it. A file that fails to import is
+reported when gtun starts.
+
 [`examples/plugin/plugins/mock-service.mjs`](examples/plugin/plugins/mock-service.mjs)
-into `~/.config/gtun/plugins/` and hack on it.
-
-</details>
-
-## Install
-
-Published to GitHub Packages as `@smoliji/gtun`. Point the scope at the registry,
-authenticate with a GitHub token (a classic PAT with `read:packages` does the
-job), then install it globally:
-
-```sh
-echo "@smoliji:registry=https://npm.pkg.github.com" >> ~/.npmrc
-echo "//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN" >> ~/.npmrc
-
-npm install -g @smoliji/gtun   # puts `gtun` on your PATH
-```
-
-From source: `pnpm install && pnpm build && pnpm link --global`.
+is a plugin that needs nothing installed.
 
 ---
 
-<div align="center"><sub>
-
-Tested on Node 22, 24 and 26 · [Changelog](CHANGELOG.md)
-
-</sub></div>
+CI runs on Node 22, 24 and 26. [Changelog](CHANGELOG.md)
